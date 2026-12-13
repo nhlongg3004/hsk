@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ôn tập HSK 1 bài 1–3</title>
-<meta name="claude:search" content="Trang ôn tập từ vựng và bài khóa tiếng Trung cho giáo trình New HSK 1, bài 1 đến bài 3. Người học lật thẻ từ có lặp lại ngắt quãng, làm trắc nghiệm, luyện bài khóa theo vai hoặc điền từ, xem bảng tổng hợp chữ Hán, pinyin, bộ thủ, Hán Việt và nghĩa, nghe phát âm và xem thứ tự nét. Giao diện màu đỏ giống sách giáo khoa, giống ứng dụng flashcard như Anki hay Quizlet.">
+<meta name="claude:search" content="Trang ôn tập từ vựng và bài khóa tiếng Trung cho giáo trình New HSK 1, bài 1 đến bài 3. Người học lật thẻ từ có lặp lại ngắt quãng, làm trắc nghiệm, luyện bài khóa theo vai hoặc điền từ, xem bảng tổng hợp chữ Hán, pinyin, bộ thủ, Hán Việt, nghĩa và câu ví dụ lấy từ bài khóa, nghe phát âm và xem thứ tự nét. Giao diện màu đỏ giống sách giáo khoa, giống ứng dụng flashcard như Anki hay Quizlet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
@@ -199,7 +199,14 @@ td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:middle}
 tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--pink) 45%,transparent)}
 td.h{font-family:var(--hz);font-size:26px;white-space:nowrap;cursor:pointer}
 td.c{text-align:center}
-.cover{cursor:pointer;color:var(--mute);letter-spacing:2px}
+.exc{min-width:220px}
+@media(min-width:601px){.tbl table{min-width:960px}.tbl td:nth-child(4){min-width:120px}.tbl td:nth-child(6){min-width:180px}}
+.exc .zh{font-family:var(--hz);font-size:18px;line-height:1.4}
+.exc mark{background:none;color:var(--red);font-weight:700;border-bottom:2px solid var(--red)}
+.exc .py{color:var(--red);font-size:13px}
+.exc .vi,.exc .ref{color:var(--mute);font-size:13px}
+.exc button{min-height:36px;padding:2px 8px;font-size:13px;margin-top:4px}
+.cover{cursor:pointer;color:var(--mute);font:14px "Be Vietnam Pro",sans-serif;white-space:nowrap;border:1px dashed var(--line);border-radius:8px;padding:4px 8px}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--mute);vertical-align:middle}
 .dot.s1{border-color:var(--gold);background:linear-gradient(90deg,var(--gold) 50%,transparent 50%)}
 .dot.s2{border-color:var(--red);background:var(--red)}
@@ -225,7 +232,7 @@ td.c{text-align:center}
  <div class="tbl">
   <table class="stack">
    <caption>Tổng hợp từ vựng · 综合</caption>
-   <thead><tr><th>No.</th><th>Hán tự</th><th>Pinyin</th><th>Bộ thủ</th><th>Hán Việt</th><th>Nghĩa</th><th>Tiến độ</th></tr></thead>
+   <thead><tr><th>No.</th><th>Hán tự</th><th>Pinyin</th><th>Bộ thủ</th><th>Hán Việt</th><th>Nghĩa</th><th>Ví dụ trong bài</th><th>Tiến độ</th></tr></thead>
    <tbody id="tbody"></tbody>
   </table>
  </div>
@@ -251,6 +258,13 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 const DATA=JSON.parse(document.getElementById('data').textContent);
 const V=DATA.v, D=DATA.d, SPK=DATA.spk;
 const byH={}; V.forEach(w=>byH[w.h]=w);
+const EX={};
+V.forEach(w=>{
+ let best=null;
+ D.forEach(d=>d.lines.forEach(l=>{ if(l.tk.includes(w.h)){ const len=l.tk.join('').length; if(!best||len<best.len) best={len,tk:l.tk,p:l.p,v:l.v,ref:`Bài ${d.l} · Bài khóa ${d.n}`}; } }));
+ if(!best&&DATA.x&&DATA.x[w.h]) best={...DATA.x[w.h]};
+ EX[w.id]=best;
+});
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/86400000);
@@ -584,12 +598,15 @@ $('#playAll').addEventListener('click',async()=>{
 
 /* ---------- table ---------- */
 let reveal=new Set();
+function exHtml(w){const e=EX[w.id]; if(!e) return ''; const cv=$('#cover').value;
+ const zh=e.tk.map(t=>t===w.h?(cv==='h'&&!reveal.has(w.id+'h')?'<mark>＿</mark>':`<mark>${esc(t)}</mark>`):esc(t)).join('');
+ return `<div class="zh">${zh}</div>${cv==='p'&&!reveal.has(w.id+'p')?'':`<div class="py">${esc(e.p)}</div>`}${cv==='m'&&!reveal.has(w.id+'m')?'':`<div class="vi">${esc(e.v)}</div>`}<div class="ref">${esc(e.ref)} <button data-exs="${w.id}" aria-label="Nghe câu ví dụ">🔊</button></div>`}
 function renderTable(){
  const q=$('#search').value.trim().toLowerCase(), cv=$('#cover').value;
  const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').toLowerCase();
  const nq=norm(q);
  const rows=pool().filter(w=>!q||w.h.includes(q)||norm(w.p).includes(nq)||norm(w.hv).includes(nq)||norm(w.m).includes(nq));
- const hide=(w,c,txt)=>cv===c&&!reveal.has(w.id+c)?`<span class="cover" data-rc="${w.id+c}">••• chạm để xem</span>`:txt;
+ const hide=(w,c,txt)=>cv===c&&!reveal.has(w.id+c)?`<span class="cover" data-rc="${w.id+c}">Chạm để xem</span>`:txt;
  $('#tbody').innerHTML=rows.length?rows.map((w,i)=>{const s=status(w);return `<tr>
   <td>${i+1}</td>
   <td class="h" data-say="${w.id}" style="color:${['var(--red)','light-dark(#2d5fa8,#8fb4ee)','light-dark(#9a6a00,#f2b54a)'][w.l-1]}">${hide(w,'h',esc(w.h))}</td>
@@ -597,13 +614,14 @@ function renderTable(){
   <td>${esc(w.r)}</td>
   <td>${esc(w.hv)}</td>
   <td>${hide(w,'m',esc(w.m)+(w.t?` <span class="muted">(${esc(w.t)})</span>`:''))}</td>
-  <td class="c"><i class="dot${s?' s'+s:''}" title="${['Chưa học','Đang học','Đã thuộc'][s]}"></i> <span class="muted">B${w.l}</span></td></tr>`}).join(''):`<tr><td colspan="7" class="muted">Không tìm thấy từ nào.</td></tr>`;
+  <td class="exc">${exHtml(w)}</td>
+  <td class="c"><i class="dot${s?' s'+s:''}" title="${['Chưa học','Đang học','Đã thuộc'][s]}"></i> <span class="muted">B${w.l}</span></td></tr>`}).join(''):`<tr><td colspan="8" class="muted">Không tìm thấy từ nào.</td></tr>`;
 }
 $('#search').addEventListener('input',renderTable);
 $('#cover').addEventListener('change',()=>{reveal=new Set();renderTable()});
-$('#tbody').addEventListener('click',e=>{const c=e.target.closest('[data-rc]'); if(c){reveal.add(c.dataset.rc);renderTable();return} const h=e.target.closest('[data-say]'); if(h) say(V.find(w=>w.id===h.dataset.say).h);});
+$('#tbody').addEventListener('click',e=>{const x=e.target.closest('[data-exs]'); if(x){say(EX[x.dataset.exs].tk.join(''));return} const c=e.target.closest('[data-rc]'); if(c){reveal.add(c.dataset.rc);renderTable();return} const h=e.target.closest('[data-say]'); if(h) say(V.find(w=>w.id===h.dataset.say).h);});
 $('#copyT').addEventListener('click',()=>{
- const t=['No.\tHán tự\tPinyin\tBộ thủ\tHán Việt\tNghĩa\tBài',...pool().map((w,i)=>[i+1,w.h,w.p,w.r,w.hv,w.m,w.l].join('\t'))].join('\n');
+ const t=['No.\tHán tự\tPinyin\tBộ thủ\tHán Việt\tNghĩa\tVí dụ\tPinyin ví dụ\tDịch ví dụ\tBài',...pool().map((w,i)=>{const e=EX[w.id]||{tk:[],p:'',v:''};return [i+1,w.h,w.p,w.r,w.hv,w.m,e.tk.join(''),e.p,e.v,w.l].join('\t')})].join('\n');
  try{navigator.clipboard.writeText(t).then(()=>toast('Đã sao chép, dán vào Excel hoặc Google Sheets'),()=>toast('Không sao chép được'))}catch(e){toast('Không sao chép được')}
 });
 

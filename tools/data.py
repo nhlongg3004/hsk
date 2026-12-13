@@ -110,6 +110,12 @@ D = [
   ('王一飞','我|也|想|你们|。','Wǒ yě xiǎng nǐmen.','Em cũng nhớ mọi người.')]),
 ]
 
+# Examples for words that never appear as their own token in a dialogue (taken from other parts of the lesson).
+X = {
+ '学生': dict(tk='我|是|学生|。'.split('|'), p='Wǒ shì xuéshēng.', v='Mình là học sinh.', ref='Bài 2 · Lớp học của Tiểu Ngữ'),
+ '没事': dict(tk='没事|没事|！'.split('|'), p='Méishì méishì!', v='Không sao, không sao!', ref='Bài 2 · Tiểu Ngữ giúp sức'),
+}
+
 SPK = {'王一飞':'Wáng Yīfēi','小语':'Xiǎoyǔ','学生们':'xuéshēngmen','陈天中':'Chén Tiānzhōng','白家月':'Bái Jiāyuè','李文':'Lǐ Wén','安妮':'Ānnī','王一雪':'Wáng Yīxuě'}
 
 vocab = [dict(id=f'w{i+1}', l=a, h=b, p=c, t=d, m=e, hv=f, r=g, pn=h) for i,(a,b,c,d,e,f,g,h) in enumerate(V)]
@@ -120,7 +126,7 @@ dlg = [dict(id=x['id'], l=x['l'], n=x['n'], title=x['title'], ctx=x['ctx'],
 for d in dlg:
     for ln in d['lines']:
         assert all(ln['tk']), ln
-data = dict(v=vocab, d=dlg, spk=SPK)
+data = dict(v=vocab, d=dlg, spk=SPK, x=X)
 json.dump(data, open(os.path.join(ROOT,'tools','data.json'),'w'), ensure_ascii=False, separators=(',',':'))
 
 # stroke data for every CJK character used
