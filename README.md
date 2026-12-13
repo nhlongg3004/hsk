@@ -6,7 +6,7 @@ Trang web ôn từ vựng và bài khóa cho giáo trình **New HSK 1 (HSK 3.0)*
 
 - **Thẻ từ**: lật thẻ chữ → nghĩa, nghĩa → chữ, nghe → chữ. Ôn lặp lại ngắt quãng (Quên / Hơi nhớ / Nhớ rồi), mỗi ngày tối đa 12 từ mới. Có xem thứ tự nét và tự viết thử.
 - **Trắc nghiệm**: 10 hoặc 20 câu, ưu tiên từ hay sai và từ đến hạn ôn.
-- **Bài khóa**: 9 đoạn hội thoại, bật/tắt pinyin và tiếng Việt, nghe từng câu hoặc cả bài, luyện **Nhập vai** và **Điền từ**.
+- **Bài khóa**: 9 đoạn hội thoại, bật/tắt pinyin và tiếng Việt, nghe từng câu hoặc cả bài, luyện **Đọc mặt chữ** (ẩn pinyin, bật từng câu hoặc chạm từng từ khi bí), **Nhập vai** và **Điền từ**.
 - **Mở rộng** (học sau): ví dụ thêm từ bài giảng của giáo viên, bài vè luyện phát âm, hội thoại thực tế, khẩu ngữ hằng ngày và tên các nước. Phần này không tính vào thẻ từ, trắc nghiệm hay tiến độ.
 - **Bảng tổng hợp**: Hán tự, pinyin, bộ thủ, Hán Việt, nghĩa, chữ viết tay có đánh số thứ tự nét (bấm để xem viết và tập viết), mẹo nhớ chữ, câu ví dụ lấy từ bài khóa và tiến độ. Có thể bật/tắt từng cột. Có tìm kiếm, che cột để tự kiểm tra, sao chép sang Excel.
 
