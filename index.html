@@ -211,7 +211,25 @@ td.c{text-align:center}
 .cols{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--mute)}
 .cols label{display:flex;gap:6px;align-items:center;min-height:44px}
 table.no-ex [data-c=ex],table.no-hw [data-c=hw],table.no-tip [data-c=tip]{display:none}
-@media(min-width:601px){.tbl table{min-width:1480px}.tbl td:nth-child(4){min-width:120px}.tbl td:nth-child(6){min-width:180px}}
+@media(min-width:601px){
+#vt,#vt tbody{display:block}#vt caption{display:block}#vt thead{display:none}
+#vt tbody tr{display:grid;grid-template-columns:40px 170px minmax(0,1fr) auto;grid-template-areas:"no h m hw" "no p r hw" "no hv tip hw" "no st ex hw";grid-template-rows:auto auto auto 1fr;column-gap:16px;padding:16px 14px;border-top:1px solid var(--line)}
+#vt tbody tr:first-child{border-top:0}
+#vt tbody tr td{border:0;padding:0;background:none!important;min-width:0}
+#vt td[data-c=no]{grid-area:no;color:var(--mute)}#vt td[data-c=h]{grid-area:h;font-size:34px;line-height:1.2}
+#vt td[data-c=p]{grid-area:p;font-weight:500}#vt td[data-c=hv]{grid-area:hv;color:var(--mute);font-size:15px}
+#vt td[data-c=st]{grid-area:st;text-align:left;padding-top:6px}#vt td[data-c=m]{grid-area:m;font-size:17px;font-weight:500}
+#vt td[data-c=r]{grid-area:r;font-size:14px;color:var(--mute);padding-top:2px}#vt td[data-c=r]::before{content:"Bộ thủ: "}
+#vt td[data-c=tip]{grid-area:tip;padding-top:8px}#vt td[data-c=ex]{grid-area:ex;padding-top:8px}
+#vt td[data-c=tip]::before,#vt td[data-c=ex]::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute)}
+#vt td[data-c=hw]{grid-area:hw}
+#vt td.tip,#vt td.exc,#vt td.hw{min-width:0}
+#vt tbody tr:nth-child(even){background:color-mix(in srgb,var(--pink) 45%,transparent)}
+}
+@media(min-width:601px) and (max-width:959px){
+#vt tbody tr{grid-template-columns:36px 140px minmax(0,1fr);grid-template-areas:"no h m" "no p r" "no hv tip" "no st ex" "no hw hw";grid-template-rows:auto auto auto auto auto}
+#vt td[data-c=hw]{padding-top:12px}
+}
 .exc .zh{font-family:var(--hz);font-size:18px;line-height:1.4}
 .exc mark{background:none;color:var(--red);font-weight:700;border-bottom:2px solid var(--red)}
 .exc .py{color:var(--red);font-size:13px}
@@ -710,16 +728,16 @@ function renderTable(){
  const rows=pool().filter(w=>!q||w.h.includes(q)||norm(w.p).includes(nq)||norm(w.hv).includes(nq)||norm(w.m).includes(nq));
  const hide=(w,c,txt)=>cv===c&&!reveal.has(w.id+c)?`<span class="cover" data-rc="${w.id+c}">Chạm để xem</span>`:txt;
  $('#tbody').innerHTML=rows.length?rows.map((w,i)=>{const s=status(w);return `<tr>
-  <td>${i+1}</td>
-  <td class="h" data-say="${w.id}" style="color:${['var(--red)','light-dark(#2d5fa8,#8fb4ee)','light-dark(#9a6a00,#f2b54a)'][w.l-1]}">${hide(w,'h',esc(w.h))}</td>
-  <td>${hide(w,'p',esc(w.p))}</td>
-  <td>${esc(w.r)}</td>
-  <td>${esc(w.hv)}</td>
-  <td>${hide(w,'m',esc(w.m)+(w.t?` <span class="muted">(${esc(w.t)})</span>`:''))}</td>
+  <td data-c="no">${i+1}</td>
+  <td class="h" data-c="h" data-say="${w.id}" style="color:${['var(--red)','light-dark(#2d5fa8,#8fb4ee)','light-dark(#9a6a00,#f2b54a)'][w.l-1]}">${hide(w,'h',esc(w.h))}</td>
+  <td data-c="p">${hide(w,'p',esc(w.p))}</td>
+  <td data-c="r">${esc(w.r)}</td>
+  <td data-c="hv">${esc(w.hv)}</td>
+  <td data-c="m">${hide(w,'m',esc(w.m)+(w.t?` <span class="muted">(${esc(w.t)})</span>`:''))}</td>
   <td class="hw" data-c="hw">${hwHtml(w)}</td>
   <td class="tip" data-c="tip">${tipHtml(w)}</td>
   <td class="exc" data-c="ex">${exHtml(w)}</td>
-  <td class="c"><i class="dot${s?' s'+s:''}" title="${['Chưa học','Đang học','Đã thuộc'][s]}"></i> <span class="muted">B${w.l}</span></td></tr>`}).join(''):`<tr><td colspan="10" class="muted">Không tìm thấy từ nào.</td></tr>`;
+  <td class="c" data-c="st"><i class="dot${s?' s'+s:''}" title="${['Chưa học','Đang học','Đã thuộc'][s]}"></i> <span class="muted">B${w.l}</span></td></tr>`}).join(''):`<tr><td colspan="10" class="muted">Không tìm thấy từ nào.</td></tr>`;
 }
 $('#search').addEventListener('input',renderTable);
 function applyCols(){const t=$('#vt'); t.classList.toggle('no-ex',!$('#cEx').checked); t.classList.toggle('no-hw',!$('#cHw').checked); t.classList.toggle('no-tip',!$('#cTip').checked); try{localStorage.setItem(LS+'-cols',JSON.stringify([$('#cEx').checked,$('#cHw').checked,$('#cTip').checked]))}catch(e){}}
