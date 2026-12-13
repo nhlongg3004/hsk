@@ -7,6 +7,7 @@ Trang web ôn từ vựng và bài khóa cho giáo trình **New HSK 1 (HSK 3.0)*
 - **Thẻ từ**: lật thẻ chữ → nghĩa, nghĩa → chữ, nghe → chữ. Ôn lặp lại ngắt quãng (Quên / Hơi nhớ / Nhớ rồi), mỗi ngày tối đa 12 từ mới. Có xem thứ tự nét và tự viết thử.
 - **Trắc nghiệm**: 10 hoặc 20 câu, ưu tiên từ hay sai và từ đến hạn ôn.
 - **Bài khóa**: 9 đoạn hội thoại, bật/tắt pinyin và tiếng Việt, nghe từng câu hoặc cả bài, luyện **Nhập vai** và **Điền từ**.
+- **Mở rộng** (học sau): ví dụ thêm từ bài giảng của giáo viên, bài vè luyện phát âm, hội thoại thực tế, khẩu ngữ hằng ngày và tên các nước. Phần này không tính vào thẻ từ, trắc nghiệm hay tiến độ.
 - **Bảng tổng hợp**: Hán tự, pinyin, bộ thủ, Hán Việt, nghĩa, chữ viết tay có đánh số thứ tự nét (bấm để xem viết và tập viết), mẹo nhớ chữ, câu ví dụ lấy từ bài khóa và tiến độ. Có thể bật/tắt từng cột. Có tìm kiếm, che cột để tự kiểm tra, sao chép sang Excel.
 
 ## Chạy trang
@@ -29,5 +30,5 @@ python3 tools/data.py   # tạo lại strokes.json và index.html
 
 ## Nguồn và giấy phép
 
-- Nội dung từ vựng và bài khóa lấy từ *Giáo trình New HSK 1* để phục vụ việc tự học.
+- Nội dung từ vựng và bài khóa lấy từ *Giáo trình New HSK 1* để phục vụ việc tự học. Phần mở rộng, một số chỉnh sửa nghĩa, bộ thủ và Hán Việt lấy từ bài giảng của giáo viên (dữ liệu `PATCH`, `T`, `EXTRA` trong `tools/data.py`).
 - Thứ tự nét hiển thị bằng [Hanzi Writer](https://github.com/chanind/hanzi-writer) (MIT). Dữ liệu nét trong `strokes.json` lấy từ [hanzi-writer-data](https://github.com/chanind/hanzi-writer-data) / [Make Me A Hanzi](https://github.com/skishore/makemeahanzi), phát hành theo Arphic Public License, xem `licenses/ARPHICPL.TXT`.

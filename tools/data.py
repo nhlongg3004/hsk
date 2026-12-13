@@ -175,6 +175,93 @@ M = {
  '泰国': '泰 (thái, bình yên) + 国 (nước): Thái Lan.',
 }
 
+# ---- From the teacher's lesson slides (bài giảng 第一课, 第二课, 第三课) ----
+# Corrections and additions to word entries.
+PATCH = {
+ '你好': dict(hv='Nhĩ hảo (hiếu)'),
+ '您': dict(hv='Nâm (bài giảng ghi: Nể)'),
+ '是': dict(m='là, phải', r='日 Nhật; 疋 Sơ'),
+ '名字': dict(r='夕 Tịch; 口 Khẩu; 宀 Miên; 子 Tử'),
+ '什么': dict(r='亻 Nhân đứng; 厶 Tư'),
+ '没关系': dict(hv='Một (Mạt) quan hệ'),
+ '没事': dict(hv='Một (Mạt) sự'),
+ '认识': dict(r='讠 Ngôn; 人 Nhân'),
+ '还': dict(m='vẫn, vẫn còn'),
+ '忙': dict(r='忄 Tâm đứng; 亡 Vong'),
+ '太': dict(m='quá, lắm, cực kỳ'),
+ '想': dict(m='nhớ; còn có nghĩa: muốn', r='木 Mộc; 目 Mục; 心 Tâm'),
+ '我们': dict(r='戈 Qua (我 = 手 tay + 戈 giáo); 亻 Nhân đứng'),
+}
+TIP_PATCH = {
+ '请问': '请: lời nói (讠) trong sáng như màu xanh (青), dùng lời chân thành để mời, đề nghị. 问: cái miệng (口) đứng trong cửa (门) để hỏi. Mời hỏi = xin hỏi.',
+ '很': '彳 vốn là hình nửa bên trái của ngã tư đường: bước đi mãi không dừng, mức độ rất cao, nên 很 = rất. 艮 bên phải gợi âm hěn.',
+ '高兴': '高 trông như tòa tháp nhiều tầng: cao. 兴: bộ Bát (八) ở dưới như đôi chân nhảy cẫng lên vì vui. Tâm trạng lên cao = vui vẻ.',
+ '对': 'Hai bàn tay (又) đặt đối xứng + thước đo (寸): hợp, cân đối, chính xác, nên 对 = đúng.',
+ '忙': 'Trái tim, tâm trí (忄) như bị mất đi (亡) vì quá nhiều việc, không lúc nào nghỉ: bận.',
+}
+# Teacher's example phrases and sentences per word: [Chinese, pinyin, Vietnamese]
+T = {
+ '你好': [['你好，王老师！','Nǐ hǎo, Wáng lǎoshī!','Chào cô Vương!'],['同学，你好！','Tóngxué, nǐ hǎo!','Chào bạn!']],
+ '王老师': [['你好，王老师！','Nǐ hǎo, Wáng lǎoshī!','Chào cô Vương!']],
+ '您': [['老师，您好！','Lǎoshī, nín hǎo!','Em chào cô ạ!'],['您去哪儿？','Nín qù nǎr?','Ông/bà đi đâu ạ?']],
+ '谢谢': [['A：谢谢！ B：不客气！','Xièxie! Bú kèqi!','Cảm ơn! Không có gì!']],
+ '不客气': [['A：谢谢！ B：不客气！','Xièxie! Bú kèqi!','Cảm ơn! Không có gì!']],
+ '你': [['你好！','Nǐ hǎo!','Chào bạn!'],['你是谁？','Nǐ shì shéi?','Bạn là ai vậy?']],
+ '叫': [['她的名字叫什么？','Tā de míngzi jiào shénme?','Tên của cô ấy là gì vậy?'],['我的猫叫Coco。','Wǒ de māo jiào Coco.','Con mèo của tôi tên là Coco.']],
+ '什么': [['这是什么？','Zhè shì shénme?','Đây là cái gì?'],['他什么时候来？','Tā shénme shíhou lái?','Anh ấy khi nào đến?']],
+ '我': [['我是学生。','Wǒ shì xuéshēng.','Tôi là học sinh.'],['我也去。','Wǒ yě qù.','Tôi cũng đi.']],
+ '很': [['很好 · 很高兴','hěn hǎo · hěn gāoxìng','rất tốt · rất vui'],['我很好。','Wǒ hěn hǎo.','Tôi rất khỏe.'],['我们很高兴。','Wǒmen hěn gāoxìng.','Chúng tôi rất vui.']],
+ '高兴': [['很高兴 · 不高兴','hěn gāoxìng · bù gāoxìng','rất vui · không vui'],['很高兴认识你。','Hěn gāoxìng rènshi nǐ.','Rất vui được làm quen với bạn.'],['你为什么不高兴？','Nǐ wèishénme bù gāoxìng?','Sao bạn không vui?']],
+ '认识': [['认识他 · 不认识','rènshi tā · bú rènshi','quen anh ấy · không quen'],['A：你认识他吗？ B：我不认识他。','Nǐ rènshi tā ma? Wǒ bú rènshi tā.','Bạn biết anh ấy không? Tôi không quen anh ấy.']],
+ '也': [['我也很高兴。','Wǒ yě hěn gāoxìng.','Tôi cũng rất vui.'],['你也认识她？','Nǐ yě rènshi tā?','Bạn cũng quen cô ấy à?']],
+ '人': [['人们 · 一个人','rénmen · yí ge rén','mọi người · một mình'],['他是一个好人。','Tā shì yí ge hǎo rén.','Anh ấy là một người tốt.'],['你认识这个人吗？','Nǐ rènshi zhège rén ma?','Bạn có quen người này không?']],
+ '的': [['我的老师 · 你的名字','wǒ de lǎoshī · nǐ de míngzi','giáo viên của tôi · tên của bạn'],['王老师是他的老师。','Wáng lǎoshī shì tā de lǎoshī.','Cô Vương là giáo viên của anh ấy.'],['你的名字很好。','Nǐ de míngzi hěn hǎo.','Tên của bạn rất hay.']],
+ '这': [['这个 · 这里','zhège · zhèlǐ','cái này · ở đây'],['这是谁？','Zhè shì shéi?','Đây là ai?'],['这个人是我的同学。','Zhège rén shì wǒ de tóngxué.','Người này là bạn học của tôi.']],
+ '姐姐': [['我姐姐 · 我的姐姐 · 一个姐姐','wǒ jiějie · wǒ de jiějie · yí ge jiějie','chị tôi · chị của tôi · một người chị'],['她姐姐是我的同学。','Tā jiějie shì wǒ de tóngxué.','Chị của cô ấy là bạn học của tôi.'],['他们没有姐姐。','Tāmen méiyǒu jiějie.','Họ không có chị gái.']],
+ '工作': [['我的工作 · 有工作 · 没有工作','wǒ de gōngzuò · yǒu gōngzuò · méiyǒu gōngzuò','công việc của tôi · có việc làm · không có việc làm'],['你喜欢什么工作？','Nǐ xǐhuan shénme gōngzuò?','Bạn thích công việc gì?'],['他的工作很好。','Tā de gōngzuò hěn hǎo.','Công việc của anh ấy rất tốt.']],
+ '忙': [['很忙 · 不忙 · 忙不忙','hěn máng · bù máng · máng bu máng','rất bận · không bận · có bận không'],['我的工作很忙。','Wǒ de gōngzuò hěn máng.','Công việc của tôi rất bận.'],['我今天不忙。','Wǒ jīntiān bù máng.','Hôm nay tôi không bận.']],
+ '对': [['很对 · 不对 · 对不对','hěn duì · bú duì · duì bu duì','rất đúng · không đúng · đúng không'],['A：他是中国人吗？ B：对，他是中国人。','Tā shì Zhōngguó rén ma? Duì, tā shì Zhōngguó rén.','Anh ấy là người Trung Quốc à? Đúng, anh ấy là người Trung Quốc.']],
+ '太': [['我姐姐太忙了。','Wǒ jiějie tài máng le.','Chị tôi bận quá.'],['太好了！','Tài hǎo le!','Tuyệt quá!']],
+ '我们': [['我们是同学。','Wǒmen shì tóngxué.','Chúng tôi là bạn học.'],['我们一起去上班。','Wǒmen yìqǐ qù shàngbān.','Chúng tôi cùng nhau đi làm.']],
+ '想': [['我想你了。','Wǒ xiǎng nǐ le.','Mình nhớ bạn rồi.'],['我很想她。','Wǒ hěn xiǎng tā.','Tôi rất nhớ cô ấy.']],
+ '是': [['他不是越南人。','Tā bú shì Yuènán rén.','Anh ấy không phải người Việt Nam.']],
+}
+EXTRA = dict(
+ ve=[
+  dict(l=1, zh='妈种麻，我放马。马吃麻，妈骂马。', p='Mā zhòng má, wǒ fàng mǎ. Mǎ chī má, mā mà mǎ.', v='Mẹ trồng đay, tôi thả ngựa. Ngựa ăn đay, mẹ mắng ngựa.', note='Luyện đủ 4 thanh: mā (1) · má (2) · mǎ (3) · mà (4).'),
+  dict(l=2, zh='七加一，再减一，加完减完等于几？加完减完还是七。', p='Qī jiā yī, zài jiǎn yī, jiāwán jiǎnwán děngyú jǐ? Jiāwán jiǎnwán hái shì qī.', v='Bảy cộng một, lại trừ một, cộng xong trừ xong bằng mấy? Cộng xong trừ xong vẫn là bảy.', note='Phân biệt j, q, x và thanh 1 với thanh 3.'),
+  dict(l=3, zh='四是四，十是十。十四是十四，四十是四十。', p='Sì shì sì, shí shì shí. Shísì shì shísì, sìshí shì sìshí.', v='Bốn là bốn, mười là mười. Mười bốn là mười bốn, bốn mươi là bốn mươi.', note='Phân biệt s và sh, thanh 2 và thanh 4.'),
+ ],
+ kn=[
+  ['Chào buổi sáng','早！/ 早安！/ 早上好！','Zǎo! / Zǎo’ān! / Zǎoshang hǎo!','Chào! / Chào buổi sáng! / Chúc buổi sáng tốt lành!'],
+  ['Bạn thân ngoài đường','你吃了吗？/ 吃了没？','Nǐ chī le ma? / Chī le méi?','Ăn cơm chưa? / Ăn chưa thế? (xã giao)'],
+  ['Xã giao văn phòng','嗨！/ 哈喽！/ 忙着呢？','Hāi! / Hāluó! / Mángzhe ne?','Hi! / Hello! / Đang bận rộn gì đó à?'],
+  ['Đồng nghiệp ra về','走了啊，明天见！/ 我先走了！','Zǒu le a, míngtiān jiàn! / Wǒ xiān zǒu le!','Tôi đi đây, mai gặp nhé! / Tôi đi trước đây nhé!'],
+  ['Điện thoại / nhắn tin','拜拜！/ 回头见！','Báibái! / Huítóu jiàn!','Bye bye! (rất phổ biến) / Gặp lại sau nhé!'],
+  ['Tiễn khách ra về','慢走！/ 路上小心！','Màn zǒu! / Lùshang xiǎoxīn!','Đi thong thả nhé! / Đi đường cẩn thận nhé!'],
+ ],
+ ht=[
+  ['吃了吗？','Chī le ma?','Ăn cơm chưa?','还没呢，走吧！','Hái méi ne, zǒu ba!','Chưa nữa, đi thôi!'],
+  ['干嘛呢？','Gànmá ne?','Đang làm gì đấy?','刷手机呢。','Shuā shǒujī ne.','Đang lướt điện thoại.'],
+  ['吃这个？','Chī zhège?','Ăn cái này nhé?','行吧！','Xíng ba!','Thôi được rồi!'],
+  ['不好意思！','Bù hǎoyìsi!','Ngại quá!','没事儿！','Méi shìr!','Không sao đâu!'],
+  ['真的假的？','Zhēn de jiǎ de?','Thật hay đùa đấy?','真的！没骗你。','Zhēn de! Méi piàn nǐ.','Thật mà! Không lừa bạn đâu.'],
+  ['还买吗？','Hái mǎi ma?','Còn mua nữa không?','算了，太贵了。','Suànle, tài guì le.','Thôi bỏ đi, đắt quá.'],
+  ['快点，走了！','Kuài diǎn, zǒu le!','Nhanh lên, đi thôi!','来了来了！','Lái le lái le!','Tới liền đây!'],
+  ['我先走了啊。','Wǒ xiān zǒu le a.','Tôi về trước đây nhé.','好，拜拜！','Hǎo, báibái!','Ừ, tạm biệt!'],
+  ['怎么称呼？','Zěnme chēnghu?','Gọi bạn thế nào nhỉ?','叫我小美就行。','Jiào wǒ Xiǎo Měi jiù xíng.','Gọi tôi Tiểu Mỹ là được.'],
+  ['你多大了？','Nǐ duō dà le?','Bạn bao nhiêu tuổi rồi?','我二十二，你呢？','Wǒ èrshí’èr, nǐ ne?','Tôi 22, còn bạn?'],
+  ['忙啥呢？','Máng shá ne?','Đang bận gì đấy?','没忙啥，刚下班。','Méi máng shá, gāng xiàbān.','Không bận gì, vừa tan làm.'],
+  ['看什么呢？','Kàn shénme ne?','Đang xem gì đấy?','看电影呢，挺好看的。','Kàn diànyǐng ne, tǐng hǎokàn de.','Đang xem phim, hay phết đấy.'],
+ ],
+ qg=[
+  ['Châu Á','越南','Yuènán','Việt Nam','Việt Nam'],['Châu Á','中国','Zhōngguó','Trung Quốc','Trung Quốc'],['Châu Á','日本','Rìběn','Nhật Bản','Nhật Bản'],
+  ['Châu Á','韩国','Hánguó','Hàn Quốc','Hàn Quốc'],['Châu Á','泰国','Tàiguó','Thái Lan','Thái Quốc'],['Châu Á','新加坡','Xīnjiāpō','Singapore','Tân Gia Ba'],
+  ['Châu Á','印度','Yìndù','Ấn Độ','Ấn Độ'],['Châu Âu','英国','Yīngguó','Anh','Anh Quốc'],['Châu Âu','法国','Fǎguó','Pháp','Pháp Quốc'],
+  ['Châu Mỹ','美国','Měiguó','Mỹ','Mỹ Quốc'],['Châu Mỹ','加拿大','Jiānádà','Canada','Gia Nã Đại'],['Châu Mỹ','巴西','Bāxī','Brazil','Ba Tây'],
+ ],
+)
+
 SPK = {'王一飞':'Wáng Yīfēi','小语':'Xiǎoyǔ','学生们':'xuéshēngmen','陈天中':'Chén Tiānzhōng','白家月':'Bái Jiāyuè','李文':'Lǐ Wén','安妮':'Ānnī','王一雪':'Wáng Yīxuě'}
 
 vocab = [dict(id=f'w{i+1}', l=a, h=b, p=c, t=d, m=e, hv=f, r=g, pn=h) for i,(a,b,c,d,e,f,g,h) in enumerate(V)]
@@ -185,9 +272,13 @@ dlg = [dict(id=x['id'], l=x['l'], n=x['n'], title=x['title'], ctx=x['ctx'],
 for d in dlg:
     for ln in d['lines']:
         assert all(ln['tk']), ln
+for w in vocab:
+    w.update(PATCH.get(w['h'], {}))
+M.update(TIP_PATCH)
+assert all(k in {w['h'] for w in vocab} for k in list(PATCH)+list(T)), 'unknown word in PATCH/T'
 missing_tips=[w['h'] for w in vocab if w['h'] not in M]
 assert not missing_tips, missing_tips
-data = dict(v=vocab, d=dlg, spk=SPK, x=X, m=M)
+data = dict(v=vocab, d=dlg, spk=SPK, x=X, m=M, t=T, e=EXTRA)
 json.dump(data, open(os.path.join(ROOT,'tools','data.json'),'w'), ensure_ascii=False, separators=(',',':'))
 
 # stroke data for every CJK character used
