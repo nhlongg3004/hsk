@@ -1,0 +1,33 @@
+# Ôn tập HSK 1 · Bài 1–3
+
+Trang web ôn từ vựng và bài khóa cho giáo trình **New HSK 1 (HSK 3.0)**, bài 1 đến bài 3: 54 từ và 9 bài khóa.
+
+## Tính năng
+
+- **Thẻ từ**: lật thẻ chữ → nghĩa, nghĩa → chữ, nghe → chữ. Ôn lặp lại ngắt quãng (Quên / Hơi nhớ / Nhớ rồi), mỗi ngày tối đa 12 từ mới. Có xem thứ tự nét và tự viết thử.
+- **Trắc nghiệm**: 10 hoặc 20 câu, ưu tiên từ hay sai và từ đến hạn ôn.
+- **Bài khóa**: 9 đoạn hội thoại, bật/tắt pinyin và tiếng Việt, nghe từng câu hoặc cả bài, luyện **Nhập vai** và **Điền từ**.
+- **Bảng tổng hợp**: Hán tự, pinyin, bộ thủ, Hán Việt, nghĩa và tiến độ. Có tìm kiếm, che cột để tự kiểm tra, sao chép sang Excel.
+
+## Chạy trang
+
+Trang gồm `index.html` và `strokes.json` (dữ liệu thứ tự nét), không cần cài đặt gì.
+
+- **GitHub Pages**: vào *Settings → Pages*, chọn nhánh `main`, thư mục `/ (root)`. Trang sẽ có ở `https://<tên-tài-khoản>.github.io/hsk/`.
+- **Trên máy**: mở bằng một web server tĩnh, ví dụ `python3 -m http.server`, rồi vào `http://localhost:8000`. Nếu mở trực tiếp file `index.html`, phần thứ tự nét sẽ không tải được.
+
+Khi chạy ngoài Claude, tiến độ học được lưu trong trình duyệt (localStorage) và giọng đọc dùng giọng tiếng Trung có sẵn trên máy.
+
+## Thêm bài mới
+
+Dữ liệu từ vựng và bài khóa nằm trong `tools/data.py`. Sau khi thêm bài:
+
+```bash
+npm install --no-save hanzi-writer-data@2.0.1
+python3 tools/data.py   # tạo lại strokes.json và index.html
+```
+
+## Nguồn và giấy phép
+
+- Nội dung từ vựng và bài khóa lấy từ *Giáo trình New HSK 1* để phục vụ việc tự học.
+- Thứ tự nét hiển thị bằng [Hanzi Writer](https://github.com/chanind/hanzi-writer) (MIT). Dữ liệu nét trong `strokes.json` lấy từ [hanzi-writer-data](https://github.com/chanind/hanzi-writer-data) / [Make Me A Hanzi](https://github.com/skishore/makemeahanzi), phát hành theo Arphic Public License, xem `licenses/ARPHICPL.TXT`.
