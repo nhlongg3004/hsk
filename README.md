@@ -1,6 +1,6 @@
 # Ôn tập HSK 1 · Bài 1–3
 
-Trang web ôn từ vựng và bài khóa cho giáo trình **New HSK 1 (HSK 3.0)**, bài 1 đến bài 3: 54 từ và 9 bài khóa.
+Trang web ôn từ vựng và bài khóa cho giáo trình **New HSK 1 (HSK 3.0)**, bài 1 đến bài 3: 55 từ và 9 bài khóa.
 
 ## Tính năng
 

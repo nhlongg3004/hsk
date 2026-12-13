@@ -131,6 +131,7 @@ M = {
  '不客气': '客 là người bước tới (夂) mở miệng (口) dưới mái nhà (宀): khách. 气 là làn hơi bốc lên. "Đừng làm khách" = không có gì, đừng khách sáo.',
  '同学': '同: cùng ở trong một khung (冂), chung một miệng (口), nghĩa là cùng. Cùng (同) học (学) = bạn học.',
  '再见': '再: thêm một nét ngang (一) nữa, nghĩa là "lại". 见: con mắt (目) đặt trên đôi chân (儿), đi để nhìn thấy. Lại gặp = tạm biệt.',
+ '小语': '小: nét móc ở giữa, hai bên là hai hạt nhỏ: nhỏ. 语: lời nói (讠) của ta (吾): ngôn ngữ. "Ngôn ngữ nhỏ" là tên cô trợ giảng AI Tiểu Ngữ.',
  '王老师': 'Cách nhớ truyền thống: 王 có ba nét ngang là trời, người, đất, nối bằng một nét sổ, đó là vua. Họ Vương + 老师 = cô Vương.',
  '请问': '请: lời nói (讠) lịch sự để mời. 问: cái miệng (口) đứng trong cửa (门) để hỏi. Mời hỏi = xin hỏi.',
  '你': 'Người (亻) + 尔 (chữ cổ nghĩa là "ngươi"): người đối diện mình, là bạn.',
@@ -265,6 +266,13 @@ EXTRA = dict(
 SPK = {'王一飞':'Wáng Yīfēi','小语':'Xiǎoyǔ','学生们':'xuéshēngmen','陈天中':'Chén Tiānzhōng','白家月':'Bái Jiāyuè','李文':'Lǐ Wén','安妮':'Ānnī','王一雪':'Wáng Yīxuě'}
 
 vocab = [dict(id=f'w{i+1}', l=a, h=b, p=c, t=d, m=e, hv=f, r=g, pn=h) for i,(a,b,c,d,e,f,g,h) in enumerate(V)]
+# Words added after the first release keep new ids (appended to V_ADDED) so saved
+# progress stays attached to the right word; the list is then ordered by lesson.
+V_ADDED = [
+ (1,'小语','Xiǎoyǔ','','Tiểu Ngữ (tên trợ giảng AI trong bài)','Tiểu Ngữ','小 Tiểu; 讠 Ngôn',1),
+]
+vocab += [dict(id=f'w{len(V)+i+1}', l=a, h=b, p=c, t=d, m=e, hv=f, r=g, pn=h) for i,(a,b,c,d,e,f,g,h) in enumerate(V_ADDED)]
+vocab.sort(key=lambda w: w['l'])
 dlg = [dict(id=x['id'], l=x['l'], n=x['n'], title=x['title'], ctx=x['ctx'],
             lines=[dict(s=s, tk=t.split('|'), p=p, v=v) for s,t,p,v in x['lines']]) for x in D]
 
