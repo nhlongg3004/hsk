@@ -116,6 +116,65 @@ X = {
  '没事': dict(tk='没事|没事|！'.split('|'), p='Méishì méishì!', v='Không sao, không sao!', ref='Bài 2 · Tiểu Ngữ giúp sức'),
 }
 
+
+# Memory tips (mẹo nhớ) per word, written for Vietnamese learners.
+M = {
+ '你好': '你 = người (亻) + 尔, chữ cổ nghĩa là "ngươi". 好 = phụ nữ (女) bế con (子): có mẹ có con là điều tốt, nên chào nhau là chúc điều tốt.',
+ '大家': '大 là người dang rộng hai tay: to lớn. 家 là mái nhà (宀) có con lợn (豕): nhà có gia súc là nhà ấm no. Cả "đại gia đình" = mọi người.',
+ '好': 'Phụ nữ (女) có con (子) là điều tốt đẹp, nên 好 nghĩa là tốt, khỏe.',
+ '学生': '学: đứa trẻ (子) ngồi dưới mái trường (冖), phía trên là bàn tay đang chỉ dạy. 生: mầm cây nhú lên khỏi mặt đất, nghĩa là sinh ra. Người đang học = học sinh.',
+ '们': 'Người (亻) đứng bên cánh cửa (门): cả đoàn người đi qua cửa, nên 们 chỉ số nhiều. 门 cũng gợi âm men.',
+ '老师': '老 là ông già tóc dài chống gậy, lưng còng: người lớn tuổi. 师 là người thầy đứng cạnh tấm khăn treo (帀). Người lớn tuổi, nhiều kinh nghiệm làm thầy.',
+ '您': '"Bạn" (你) đặt trên trái tim (心): người mình kính trọng, nên 您 là cách gọi trang trọng.',
+ '你们': '你 (bạn) + 们 (số nhiều) = các bạn. Cứ thêm 们 sau đại từ là thành số nhiều: 我们, 你们.',
+ '谢谢': 'Lời nói (讠) + thân mình (身) + bàn tay (寸): cúi người, chắp tay nói lời cảm ơn. Cảm ơn thì nói hai lần.',
+ '不客气': '客 là người bước tới (夂) mở miệng (口) dưới mái nhà (宀): khách. 气 là làn hơi bốc lên. "Đừng làm khách" = không có gì, đừng khách sáo.',
+ '同学': '同: cùng ở trong một khung (冂), chung một miệng (口), nghĩa là cùng. Cùng (同) học (学) = bạn học.',
+ '再见': '再: thêm một nét ngang (一) nữa, nghĩa là "lại". 见: con mắt (目) đặt trên đôi chân (儿), đi để nhìn thấy. Lại gặp = tạm biệt.',
+ '王老师': 'Cách nhớ truyền thống: 王 có ba nét ngang là trời, người, đất, nối bằng một nét sổ, đó là vua. Họ Vương + 老师 = cô Vương.',
+ '请问': '请: lời nói (讠) lịch sự để mời. 问: cái miệng (口) đứng trong cửa (门) để hỏi. Mời hỏi = xin hỏi.',
+ '你': 'Người (亻) + 尔 (chữ cổ nghĩa là "ngươi"): người đối diện mình, là bạn.',
+ '叫': 'Cái miệng (口) đang mở to gọi người khác: gọi, tên là.',
+ '什么': '什 = người (亻) + số mười (十). Hỏi "người thứ mười là ai, là gì?" để nhớ 什么 = cái gì.',
+ '名字': '名: trời tối (夕) không thấy mặt, phải mở miệng (口) gọi tên. 字: đứa trẻ (子) dưới mái nhà (宀) học chữ. Tên = 名字.',
+ '我': 'Bàn tay (手) cầm ngọn giáo (戈) để tự vệ cho chính mình: tôi.',
+ '不': 'Nét ngang trên cùng như mặt đất chặn mầm cây bên dưới, mầm không mọc lên được: không.',
+ '是': 'Mặt trời (日) ở trên chiếu xuống, mọi thứ bên dưới hiện rõ đúng như nó vốn là: là.',
+ '对不起': '对 là đúng, đối diện. 起 là đứng dậy (走 đi + 己 bản thân). "Không dám đứng lên đối diện" = xin lỗi.',
+ '没关系': '没: chìm dưới nước (氵), không còn gì. 关: cánh cửa cài then. 系: sợi tơ (糸) buộc lại. "Không có ràng buộc gì" = không sao.',
+ '没事': '没 = không có, 事 = việc, chuyện. Không có chuyện gì = không sao.',
+ '很': 'Bước chân (彳) cứ đi mãi không dừng, mức độ rất cao: rất. 艮 bên phải gợi âm hěn.',
+ '高兴': '高 trông như tòa tháp nhiều tầng: cao. 兴: ba nét trên như tia vui bắn lên. Tâm trạng lên cao = vui vẻ.',
+ '认识': '认: nói chuyện (讠) với người (人) để nhận ra họ. 识: phải nói (讠) mới biết. Nhận ra và biết = quen biết.',
+ '也': '也 là chữ 他 (anh ấy) bỏ bộ người: "anh ấy cũng vậy", nên 也 = cũng.',
+ '陈天中': '陈: bộ 阝 (gò đất) + 东 (phía đông). 天 = người (大) với bầu trời (一) trên đầu. 中 = mũi tên xuyên qua chính giữa (口).',
+ '白家月': '白: mặt trời (日) có tia sáng (丿): trắng. 家: mái nhà có con lợn. 月: hình mặt trăng khuyết.',
+ '安妮': '安: người phụ nữ (女) ở dưới mái nhà (宀) thì bình an. 妮 cũng có bộ 女, hay dùng cho tên con gái.',
+ '李文': '李: cây (木) có quả cho trẻ con (子) ăn: cây mận. 文: người có hoa văn trên ngực: văn.',
+ '人': 'Hình người đang bước đi, nhìn nghiêng thấy hai chân.',
+ '的': 'Cái muôi (勺) màu trắng (白) là "của" tôi: 的 đứng giữa người sở hữu và vật.',
+ '这': 'Bước đi (辶) tới đây: này, đây.',
+ '谁': 'Nghe tiếng nói (讠) mà không thấy người, như tiếng chim (隹) ríu rít: ai vậy?',
+ '女朋友': '女: người phụ nữ khoanh tay. 朋: hai chữ 月 đứng sánh vai. 友: hai bàn tay bắt nhau. Bạn là con gái = bạn gái.',
+ '哪': 'Cái miệng (口) hỏi "cái nào kia" (那): nào? 哪 khác 那 ở bộ 口.',
+ '国': 'Đường biên giới bao quanh (囗), bên trong giữ viên ngọc quý (玉): đất nước.',
+ '她': 'Bộ nữ (女) + 也: cô ấy. Đổi 女 thành 亻 là 他 (anh ấy).',
+ '喂': 'Bộ khẩu (口): mở miệng gọi "a lô".',
+ '姐姐': 'Bộ nữ (女) + 且: chị gái. Gọi thân mật thì lặp hai lần.',
+ '工作': '工 giống cây thước của thợ: công việc. 作: người (亻) đang làm. Người dùng thước làm việc = công việc.',
+ '还': '"Không (不) chịu bước đi (辶)" nên vẫn còn ở đó: vẫn.',
+ '忙': 'Trái tim (忄) như bị mất (亡) vì quá nhiều việc: bận.',
+ '吗': 'Cái miệng (口) + con ngựa (马, âm mǎ): cuối câu hỏi "…ma?".',
+ '对': 'Bàn tay (又) cầm thước đo (寸) cho đúng: đúng.',
+ '太': '大 là to, thêm một chấm nữa là to hơn cả to: quá, lắm.',
+ '我们': '我 (tôi) + 们 (số nhiều) = chúng tôi, chúng ta.',
+ '想': '相 (cây 木 và con mắt 目: nhìn kỹ) đặt trên trái tim (心): trong tim hiện ra hình ảnh người ấy, nghĩa là nhớ.',
+ '中国': 'Nước (国) ở giữa (中): Trung Quốc.',
+ '法国': '法 (fǎ) gần với âm "France". Nước + 国 = Pháp.',
+ '中文': 'Chữ, văn (文) của Trung Quốc (中): tiếng Trung.',
+ '泰国': '泰 (thái, bình yên) + 国 (nước): Thái Lan.',
+}
+
 SPK = {'王一飞':'Wáng Yīfēi','小语':'Xiǎoyǔ','学生们':'xuéshēngmen','陈天中':'Chén Tiānzhōng','白家月':'Bái Jiāyuè','李文':'Lǐ Wén','安妮':'Ānnī','王一雪':'Wáng Yīxuě'}
 
 vocab = [dict(id=f'w{i+1}', l=a, h=b, p=c, t=d, m=e, hv=f, r=g, pn=h) for i,(a,b,c,d,e,f,g,h) in enumerate(V)]
@@ -126,7 +185,9 @@ dlg = [dict(id=x['id'], l=x['l'], n=x['n'], title=x['title'], ctx=x['ctx'],
 for d in dlg:
     for ln in d['lines']:
         assert all(ln['tk']), ln
-data = dict(v=vocab, d=dlg, spk=SPK, x=X)
+missing_tips=[w['h'] for w in vocab if w['h'] not in M]
+assert not missing_tips, missing_tips
+data = dict(v=vocab, d=dlg, spk=SPK, x=X, m=M)
 json.dump(data, open(os.path.join(ROOT,'tools','data.json'),'w'), ensure_ascii=False, separators=(',',':'))
 
 # stroke data for every CJK character used

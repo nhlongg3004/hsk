@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ôn tập HSK 1 bài 1–3</title>
-<meta name="claude:search" content="Trang ôn tập từ vựng và bài khóa tiếng Trung cho giáo trình New HSK 1, bài 1 đến bài 3. Người học lật thẻ từ có lặp lại ngắt quãng, làm trắc nghiệm, luyện bài khóa theo vai hoặc điền từ, xem bảng tổng hợp chữ Hán, pinyin, bộ thủ, Hán Việt, nghĩa và câu ví dụ lấy từ bài khóa, nghe phát âm và xem thứ tự nét. Giao diện màu đỏ giống sách giáo khoa, giống ứng dụng flashcard như Anki hay Quizlet.">
+<meta name="claude:search" content="Trang ôn tập từ vựng và bài khóa tiếng Trung cho giáo trình New HSK 1, bài 1 đến bài 3. Người học lật thẻ từ có lặp lại ngắt quãng, làm trắc nghiệm, luyện bài khóa theo vai hoặc điền từ, xem bảng tổng hợp chữ Hán, pinyin, bộ thủ, Hán Việt, nghĩa, câu ví dụ lấy từ bài khóa, chữ viết tay có đánh số thứ tự nét và mẹo nhớ chữ, nghe phát âm và xem thứ tự nét. Giao diện màu đỏ giống sách giáo khoa, giống ứng dụng flashcard như Anki hay Quizlet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
@@ -200,7 +200,17 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--pink) 45%,transpa
 td.h{font-family:var(--hz);font-size:26px;white-space:nowrap;cursor:pointer}
 td.c{text-align:center}
 .exc{min-width:220px}
-@media(min-width:601px){.tbl table{min-width:960px}.tbl td:nth-child(4){min-width:120px}.tbl td:nth-child(6){min-width:180px}}
+.hw{min-width:250px}.hw .chars{display:flex;flex-wrap:wrap;gap:6px}
+.hw figure{margin:0;text-align:center}.hw figcaption{font-size:13px;color:var(--mute)}
+.hw svg.so{width:112px;height:112px;background:var(--pink);border-radius:10px;color:var(--ink)}
+.hw button{min-height:36px;padding:2px 10px;font-size:13px;margin-top:6px}
+.hw .writer{margin-top:8px;padding:10px}
+.tip{min-width:220px;font-size:14px;line-height:1.5}
+.tip .hzc{font-family:var(--hz);color:var(--red)}
+.cols{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--mute)}
+.cols label{display:flex;gap:6px;align-items:center;min-height:44px}
+table.no-ex [data-c=ex],table.no-hw [data-c=hw],table.no-tip [data-c=tip]{display:none}
+@media(min-width:601px){.tbl table{min-width:1480px}.tbl td:nth-child(4){min-width:120px}.tbl td:nth-child(6){min-width:180px}}
 .exc .zh{font-family:var(--hz);font-size:18px;line-height:1.4}
 .exc mark{background:none;color:var(--red);font-weight:700;border-bottom:2px solid var(--red)}
 .exc .py{color:var(--red);font-size:13px}
@@ -228,11 +238,16 @@ td.c{text-align:center}
    <option value="m">Che nghĩa</option>
   </select>
   <button id="copyT">Sao chép bảng</button>
+  <div class="cols">Hiện cột:
+   <label><input type="checkbox" id="cEx" checked> Ví dụ</label>
+   <label><input type="checkbox" id="cHw" checked> Cách viết tay</label>
+   <label><input type="checkbox" id="cTip" checked> Mẹo nhớ</label>
+  </div>
  </div>
  <div class="tbl">
-  <table class="stack">
+  <table class="stack" id="vt">
    <caption>Tổng hợp từ vựng · 综合</caption>
-   <thead><tr><th>No.</th><th>Hán tự</th><th>Pinyin</th><th>Bộ thủ</th><th>Hán Việt</th><th>Nghĩa</th><th>Ví dụ trong bài</th><th>Tiến độ</th></tr></thead>
+   <thead><tr><th>No.</th><th>Hán tự</th><th>Pinyin</th><th>Bộ thủ</th><th>Hán Việt</th><th>Nghĩa</th><th data-c="hw">Chữ viết tay · thứ tự nét</th><th data-c="tip">Mẹo nhớ</th><th data-c="ex">Ví dụ trong bài</th><th>Tiến độ</th></tr></thead>
    <tbody id="tbody"></tbody>
   </table>
  </div>
@@ -598,6 +613,26 @@ $('#playAll').addEventListener('click',async()=>{
 
 /* ---------- table ---------- */
 let reveal=new Set();
+const soCache={};
+function strokeSvg(c){
+ if(soCache[c]) return soCache[c];
+ const s=strokes&&strokes[c]; if(!s) return '';
+ const paths=s.strokes.map(d=>`<path d="${d}"/>`).join('');
+ const nums=s.medians.map((m,i)=>{const [x,y]=m[0];return `<g><circle cx="${x}" cy="${900-y}" r="60" fill="var(--red)" opacity=".92"/><text x="${x}" y="${900-y}" dy="34" text-anchor="middle" font-size="96" font-weight="700" fill="#fff" font-family="Be Vietnam Pro,sans-serif">${i+1}</text></g>`}).join('');
+ return soCache[c]=`<svg class="so" viewBox="0 0 1024 1024" role="img" aria-label="${esc(c)}: ${s.strokes.length} nét"><g stroke="var(--line)" stroke-width="6" stroke-dasharray="20 20" fill="none"><path d="M0 0L1024 1024M1024 0L0 1024M512 0V1024M0 512H1024"/></g><g transform="scale(1,-1) translate(0,-900)" fill="currentColor">${paths}</g>${nums}</svg>`;
+}
+function hwHtml(w){
+ const chars=[...w.h].filter(c=>/[\u4e00-\u9fff]/.test(c));
+ if(!strokes) return '<span class="muted">Đang tải…</span>';
+ if(cvHidden(w,'h')) return '<span class="muted">Đang che Hán tự</span>';
+ return `<div class="chars">${chars.map(c=>`<figure>${strokeSvg(c)}<figcaption>${esc(c)} · ${strokes[c]?strokes[c].strokes.length:'?'} nét</figcaption></figure>`).join('')}</div><button data-hw="${w.id}">▶ Xem viết, tập viết</button><div class="writer hide" id="tw-${w.id}"></div>`;
+}
+function tipHtml(w){
+ const t=DATA.m&&DATA.m[w.h]; if(!t) return '';
+ if(cvHidden(w,'h')||cvHidden(w,'m')) return '<span class="muted">Đang che cột</span>';
+ return esc(t).replace(/([\u4e00-\u9fff]+)/g,'<span class="hzc">$1</span>');
+}
+const cvHidden=(w,c)=>$('#cover').value===c&&!reveal.has(w.id+c);
 function exHtml(w){const e=EX[w.id]; if(!e) return ''; const cv=$('#cover').value;
  const zh=e.tk.map(t=>t===w.h?(cv==='h'&&!reveal.has(w.id+'h')?'<mark>＿</mark>':`<mark>${esc(t)}</mark>`):esc(t)).join('');
  return `<div class="zh">${zh}</div>${cv==='p'&&!reveal.has(w.id+'p')?'':`<div class="py">${esc(e.p)}</div>`}${cv==='m'&&!reveal.has(w.id+'m')?'':`<div class="vi">${esc(e.v)}</div>`}<div class="ref">${esc(e.ref)} <button data-exs="${w.id}" aria-label="Nghe câu ví dụ">🔊</button></div>`}
@@ -614,14 +649,20 @@ function renderTable(){
   <td>${esc(w.r)}</td>
   <td>${esc(w.hv)}</td>
   <td>${hide(w,'m',esc(w.m)+(w.t?` <span class="muted">(${esc(w.t)})</span>`:''))}</td>
-  <td class="exc">${exHtml(w)}</td>
-  <td class="c"><i class="dot${s?' s'+s:''}" title="${['Chưa học','Đang học','Đã thuộc'][s]}"></i> <span class="muted">B${w.l}</span></td></tr>`}).join(''):`<tr><td colspan="8" class="muted">Không tìm thấy từ nào.</td></tr>`;
+  <td class="hw" data-c="hw">${hwHtml(w)}</td>
+  <td class="tip" data-c="tip">${tipHtml(w)}</td>
+  <td class="exc" data-c="ex">${exHtml(w)}</td>
+  <td class="c"><i class="dot${s?' s'+s:''}" title="${['Chưa học','Đang học','Đã thuộc'][s]}"></i> <span class="muted">B${w.l}</span></td></tr>`}).join(''):`<tr><td colspan="10" class="muted">Không tìm thấy từ nào.</td></tr>`;
 }
 $('#search').addEventListener('input',renderTable);
+function applyCols(){const t=$('#vt'); t.classList.toggle('no-ex',!$('#cEx').checked); t.classList.toggle('no-hw',!$('#cHw').checked); t.classList.toggle('no-tip',!$('#cTip').checked); try{localStorage.setItem(LS+'-cols',JSON.stringify([$('#cEx').checked,$('#cHw').checked,$('#cTip').checked]))}catch(e){}}
+try{const c=JSON.parse(localStorage.getItem(LS+'-cols')||'null'); if(c){$('#cEx').checked=c[0];$('#cHw').checked=c[1];$('#cTip').checked=c[2]}}catch(e){}
+['#cEx','#cHw','#cTip'].forEach(s=>$(s).addEventListener('change',applyCols)); applyCols();
+strokeP.then(()=>{if(curView==='tong-hop') renderTable()});
 $('#cover').addEventListener('change',()=>{reveal=new Set();renderTable()});
-$('#tbody').addEventListener('click',e=>{const x=e.target.closest('[data-exs]'); if(x){say(EX[x.dataset.exs].tk.join(''));return} const c=e.target.closest('[data-rc]'); if(c){reveal.add(c.dataset.rc);renderTable();return} const h=e.target.closest('[data-say]'); if(h) say(V.find(w=>w.id===h.dataset.say).h);});
+$('#tbody').addEventListener('click',e=>{const hb=e.target.closest('[data-hw]'); if(hb){const host=$('#tw-'+hb.dataset.hw); $$('#tbody .writer').forEach(x=>{if(x!==host){x.classList.add('hide');x.innerHTML=''}}); if(host.classList.contains('hide')) openWriter(host,V.find(w=>w.id===hb.dataset.hw)); else {host.classList.add('hide');host.innerHTML=''} return} const x=e.target.closest('[data-exs]'); if(x){say(EX[x.dataset.exs].tk.join(''));return} const c=e.target.closest('[data-rc]'); if(c){reveal.add(c.dataset.rc);renderTable();return} const h=e.target.closest('[data-say]'); if(h) say(V.find(w=>w.id===h.dataset.say).h);});
 $('#copyT').addEventListener('click',()=>{
- const t=['No.\tHán tự\tPinyin\tBộ thủ\tHán Việt\tNghĩa\tVí dụ\tPinyin ví dụ\tDịch ví dụ\tBài',...pool().map((w,i)=>{const e=EX[w.id]||{tk:[],p:'',v:''};return [i+1,w.h,w.p,w.r,w.hv,w.m,e.tk.join(''),e.p,e.v,w.l].join('\t')})].join('\n');
+ const t=['No.\tHán tự\tPinyin\tBộ thủ\tHán Việt\tNghĩa\tVí dụ\tPinyin ví dụ\tDịch ví dụ\tMẹo nhớ\tBài',...pool().map((w,i)=>{const e=EX[w.id]||{tk:[],p:'',v:''};return [i+1,w.h,w.p,w.r,w.hv,w.m,e.tk.join(''),e.p,e.v,(DATA.m&&DATA.m[w.h])||'',w.l].join('\t')})].join('\n');
  try{navigator.clipboard.writeText(t).then(()=>toast('Đã sao chép, dán vào Excel hoặc Google Sheets'),()=>toast('Không sao chép được'))}catch(e){toast('Không sao chép được')}
 });
 
