@@ -130,6 +130,7 @@ X = {
  '九': dict(tk='九|百|九|十|九'.split('|'), p='jiǔbǎi jiǔshíjiǔ', v='999: chín trăm chín mươi chín', ref='Bài 4 · Lớp học của Tiểu Ngữ'),
  '百': dict(tk='一|百|二|十|二'.split('|'), p='yìbǎi èrshí’èr', v='122: một trăm hai mươi hai', ref='Bài 4 · Lớp học của Tiểu Ngữ'),
  '千': dict(tk='一|千|五|百|二|十|八'.split('|'), p='yìqiān wǔbǎi èrshíbā', v='1528: một nghìn năm trăm hai mươi tám', ref='Bài 4 · Lớp học của Tiểu Ngữ'),
+ '孩子': dict(tk='我|有|两|个|孩子|。'.split('|'), p='Wǒ yǒu liǎng gè háizi.', v='Chị có hai con.', ref='Bài 4 · Tựa bài'),
  '两': dict(tk='两|个|人'.split('|'), p='liǎng gè rén', v='hai người', ref='Bài 4 · Lớp học của Tiểu Ngữ'),
 }
 
@@ -165,6 +166,7 @@ M = {
  '百': 'Một (一) trên chữ trắng (白): một trăm. Hán Việt Bách, như bách khoa, bách hóa.',
  '千': 'Chữ 十 có thêm nét phẩy trên đầu: nghìn. Hán Việt Thiên, như thiên niên kỷ = nghìn năm.',
  '两': 'Hai người (人人) đứng dưới một mái: hai. Dùng 两 trước lượng từ: 两个人, không nói 二个人.',
+ '孩子': '孩 = đứa trẻ (子) + 亥 (gợi âm hài). 子 cũng là con. Hai chữ đều có "con" (子) nên 孩子 là con cái, trẻ con. Chữ 子 ở đây đọc thanh nhẹ: háizi.',
  '小语': '小: nét móc ở giữa, hai bên là hai hạt nhỏ: nhỏ. 语: lời nói (讠) của ta (吾): ngôn ngữ. "Ngôn ngữ nhỏ" là tên cô trợ giảng AI Tiểu Ngữ.',
  '王老师': 'Cách nhớ truyền thống: 王 có ba nét ngang là trời, người, đất, nối bằng một nét sổ, đó là vua. Họ Vương + 老师 = cô Vương.',
  '请问': '请: lời nói (讠) lịch sự để mời. 问: cái miệng (口) đứng trong cửa (门) để hỏi. Mời hỏi = xin hỏi.',
@@ -323,6 +325,8 @@ V_ADDED = [
  (4,'百','bǎi','số.','trăm','Bách','白 Bạch',0),
  (4,'千','qiān','số.','nghìn','Thiên','十 Thập',0),
  (4,'两','liǎng','số.','hai (dùng trước lượng từ)','Lưỡng','一 Nhất',0),
+ # Bài 4 · Tựa bài (sách xếp vào từ mới của bài khóa 3)
+ (4,'孩子','háizi','dt.','con, trẻ con, trẻ em','Hài tử','子 Tử',0),
 ]
 vocab += [dict(id=f'w{len(V)+i+1}', l=a, h=b, p=c, t=d, m=e, hv=f, r=g, pn=h) for i,(a,b,c,d,e,f,g,h) in enumerate(V_ADDED)]
 vocab.sort(key=lambda w: w['l'])
