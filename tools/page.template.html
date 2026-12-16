@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ôn tập HSK 1 bài 1–3</title>
-<meta name="claude:search" content="Trang ôn tập từ vựng và bài khóa tiếng Trung cho giáo trình New HSK 1, bài 1 đến bài 3. Người học lật thẻ từ có lặp lại ngắt quãng, làm trắc nghiệm, luyện bài khóa theo vai hoặc điền từ, xem bảng tổng hợp chữ Hán, pinyin, bộ thủ, Hán Việt, nghĩa, câu ví dụ lấy từ bài khóa và bài giảng, bài vè luyện phát âm, khẩu ngữ hằng ngày, tên các nước, chữ viết tay có đánh số thứ tự nét và mẹo nhớ chữ, nghe phát âm và xem thứ tự nét. Giao diện màu đỏ giống sách giáo khoa, giống ứng dụng flashcard như Anki hay Quizlet.">
+<title>Ôn tập HSK 1</title>
+<meta name="claude:search" content="Trang ôn tập từ vựng và bài khóa tiếng Trung cho giáo trình New HSK 1, từ bài 1 trở đi. Người học lật thẻ từ có lặp lại ngắt quãng, làm trắc nghiệm, luyện bài khóa theo vai hoặc điền từ, xem bảng tổng hợp chữ Hán, pinyin, bộ thủ, Hán Việt, nghĩa, câu ví dụ lấy từ bài khóa và bài giảng, bài vè luyện phát âm, khẩu ngữ hằng ngày, tên các nước, chữ viết tay có đánh số thứ tự nét và mẹo nhớ chữ, nghe phát âm và xem thứ tự nét. Giao diện màu đỏ giống sách giáo khoa, giống ứng dụng flashcard như Anki hay Quizlet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
@@ -33,7 +33,7 @@ header p{margin:0;opacity:.9}
 .stat{background:color-mix(in srgb,var(--redink) 14%,transparent);border-radius:14px;padding:10px 12px}
 .stat b{display:block;font-size:clamp(24px,4vw,32px);line-height:1.1}
 .stat span{font-size:13px}
-.lessons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
 .lbar{font-size:13px}
 .lbar i{display:block;height:8px;border-radius:8px;background:color-mix(in srgb,var(--redink) 22%,transparent);margin-top:4px;overflow:hidden}
 .lbar i u{display:block;height:100%;background:var(--redink);text-decoration:none}
@@ -48,8 +48,8 @@ nav a[aria-current=page]{color:var(--red);border-color:var(--red)}
 </style>
 <header>
  <div class="wrap">
-  <h1>Ôn tập HSK 1 · Bài 1–3</h1>
-  <p>Theo giáo trình New HSK 1 (HSK 3.0): 55 từ và 9 bài khóa.</p>
+  <h1>Ôn tập HSK 1 · <span id="lRange">Bài 1–4</span></h1>
+  <p>Theo giáo trình New HSK 1 (HSK 3.0): <span id="nInfo">72 từ và 10 bài khóa</span>.</p>
   <div class="stats">
    <div class="stat"><b id="sDue">0</b><span>thẻ cần ôn hôm nay</span></div>
    <div class="stat"><b id="sKnown">0</b><span>từ đã thuộc</span></div>
@@ -57,9 +57,7 @@ nav a[aria-current=page]{color:var(--red);border-color:var(--red)}
   </div>
   <div class="lessons" id="lbars"></div>
   <div class="filters" id="filters">
-   <button class="chip" data-l="1" aria-pressed="true">Bài 1</button>
-   <button class="chip" data-l="2" aria-pressed="true">Bài 2</button>
-   <button class="chip" data-l="3" aria-pressed="true">Bài 3</button>
+   <span id="lchips" style="display:contents"></span>
    <button class="chip" id="pnBtn" aria-pressed="true">Có tên riêng</button>
    <span class="sync" id="sync">Đang mở tiến độ…</span>
   </div>
@@ -309,6 +307,8 @@ button.mini{min-height:32px;padding:0 6px;font-size:13px;border-radius:8px;verti
   <div><h3>Câu hỏi với “吗”</h3><p>Đặt 吗 cuối câu trần thuật để hỏi “có… không?”.</p><p class="ex">你工作还忙吗？</p></div>
   <div><h3>Biến điệu của “不”</h3><p>不 đọc bù, đứng trước thanh 4 đổi thành bú.</p><p class="ex">不客气 bú kèqi · 不是 bú shì</p></div>
   <div><h3>Kính ngữ “您”, “请问”</h3><p>您 dùng với người lớn tuổi, người mình kính trọng. 请问 dùng khi lịch sự hỏi ai đó.</p><p class="ex">老师，您好！</p></div>
+  <div><h3>Câu chữ “有” (bài 4)</h3><p>Chủ ngữ + 有 + tân ngữ: diễn đạt sự sở hữu. Phủ định là 没有 hoặc 没, không nói 不有.</p><p class="ex">她有二十个学生。我没有姐姐。</p></div>
+  <div><h3>Số + lượng từ + danh từ (bài 4)</h3><p>Giữa số và danh từ phải có lượng từ, thường dùng 个. Trước lượng từ, số 2 đọc là 两, không dùng 二.</p><p class="ex">一个姐姐 · 两个人 · 二十个学生</p></div>
  </div>
 </section>
 
@@ -379,6 +379,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 const DATA=JSON.parse(document.getElementById('data').textContent);
 const V=DATA.v, D=DATA.d, SPK=DATA.spk;
 const byH={}; V.forEach(w=>byH[w.h]=w);
+const LESSONS=[...new Set(V.map(w=>w.l))].sort((a,b)=>a-b);
 const EX={};
 V.forEach(w=>{
  let best=null;
@@ -396,6 +397,8 @@ const LS='hsk1-b13-v1';
 /* ---------- progress store ---------- */
 let P={r:{},m:{streak:0,last:0,nd:{day:0,n:0},tx:{}},f:{ls:[1,2,3],pn:true}};
 try{const s=JSON.parse(localStorage.getItem(LS)||'null'); if(s&&s.r) P={...P,...s,m:{...P.m,...s.m},f:{...P.f,...s.f}};}catch(e){}
+// lessons added after a viewer last opened the page start switched on
+{const known=P.f.known||[1,2,3]; LESSONS.forEach(l=>{if(!known.includes(l)&&!P.f.ls.includes(l)) P.f.ls.push(l)}); P.f.known=[...LESSONS]; P.f.ls.sort((a,b)=>a-b);}
 let db=null, uid=null;
 const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
 const col=()=>`data/users/${uid}/lists/hsk1`;
@@ -454,6 +457,9 @@ const nextLabel=(w,g)=>{const r=P.r[w.id]; const b=r?r.b:0; if(g===0) return 'ô
 /* ---------- filters ---------- */
 const pool=()=>V.filter(w=>P.f.ls.includes(w.l)&&(P.f.pn||!w.pn));
 function renderFilters(){
+ if(!$('#lchips').children.length) $('#lchips').innerHTML=LESSONS.map(l=>`<button class="chip" data-l="${l}">Bài ${l}</button>`).join('');
+ $('#lRange').textContent='Bài '+LESSONS[0]+'–'+LESSONS[LESSONS.length-1];
+ $('#nInfo').textContent=`${V.length} từ và ${D.length} bài khóa`;
  $$('#filters .chip[data-l]').forEach(b=>b.setAttribute('aria-pressed',P.f.ls.includes(+b.dataset.l)));
  $('#pnBtn').setAttribute('aria-pressed',P.f.pn);
 }
@@ -473,7 +479,7 @@ function renderStats(){
  $('#sDue').textContent=due+fresh;
  $('#sKnown').textContent=V.filter(w=>status(w)===2).length+'/'+V.length;
  $('#sStreak').textContent=(P.m.last>=t-1)?(P.m.streak||0):0;
- $('#lbars').innerHTML=[1,2,3].map(l=>{const ws=V.filter(w=>w.l===l); const k=ws.filter(w=>status(w)===2).length; return `<div class="lbar">Bài ${l}: ${k}/${ws.length}<i><u style="width:${Math.round(k/ws.length*100)}%"></u></i></div>`}).join('');
+ $('#lbars').innerHTML=LESSONS.map(l=>{const ws=V.filter(w=>w.l===l); const k=ws.filter(w=>status(w)===2).length; return `<div class="lbar">Bài ${l}: ${k}/${ws.length}<i><u style="width:${Math.round(k/ws.length*100)}%"></u></i></div>`}).join('');
 }
 
 /* ---------- audio ---------- */
@@ -793,7 +799,7 @@ function renderTable(){
  const hide=(w,c,txt)=>cv===c&&!reveal.has(w.id+c)?`<span class="cover" data-rc="${w.id+c}">Chạm để xem</span>`:txt;
  $('#tbody').innerHTML=rows.length?rows.map((w,i)=>{const s=status(w);return `<tr class="${isF(w)?'fl':''}">
   <td data-c="no">${i+1}</td>
-  <td class="h" data-c="h" data-say="${w.id}" style="color:${['var(--red)','light-dark(#2d5fa8,#8fb4ee)','light-dark(#9a6a00,#f2b54a)'][w.l-1]}">${hide(w,'h',esc(w.h))}</td>
+  <td class="h" data-c="h" data-say="${w.id}" style="color:${['var(--red)','light-dark(#2d5fa8,#8fb4ee)','light-dark(#9a6a00,#f2b54a)','light-dark(#1d7a5f,#6fcfa8)'][(w.l-1)%4]}">${hide(w,'h',esc(w.h))}</td>
   <td data-c="p">${hide(w,'p',esc(w.p))}</td>
   <td data-c="r">${esc(w.r)}</td>
   <td data-c="hv">${esc(w.hv)}</td>

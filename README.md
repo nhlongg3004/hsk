@@ -1,6 +1,6 @@
-# Ôn tập HSK 1 · Bài 1–3
+# Ôn tập HSK 1
 
-Trang web ôn từ vựng và bài khóa cho giáo trình **New HSK 1 (HSK 3.0)**, bài 1 đến bài 3: 55 từ và 9 bài khóa.
+Trang web ôn từ vựng và bài khóa cho giáo trình **New HSK 1 (HSK 3.0)**, hiện có bài 1 đến bài 4 (bài 4 tới bài khóa 1 và phần cách đọc số): 72 từ và 10 bài khóa.
 
 ## Tính năng
 
@@ -21,7 +21,7 @@ Khi chạy ngoài Claude, tiến độ học được lưu trong trình duyệt 
 
 ## Thêm bài mới
 
-Dữ liệu từ vựng và bài khóa nằm trong `tools/data.py`. Sau khi thêm bài:
+Dữ liệu từ vựng và bài khóa nằm trong `tools/data.py`. Từ mới thêm vào cuối danh sách `V_ADDED` để mã từ cũ không đổi và tiến độ đã lưu vẫn khớp. Sau khi thêm bài:
 
 ```bash
 npm install --no-save hanzi-writer-data@2.0.1

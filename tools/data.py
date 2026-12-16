@@ -108,12 +108,29 @@ D = [
   ('王一飞','对|，|还|很|忙|。|你|也|很|忙|吗|？','Duì, hái hěn máng. Nǐ yě hěn máng ma?','Vâng, vẫn rất bận. Chị cũng bận lắm phải không?'),
   ('王一雪','我|不|太|忙|。|我们|很|想|你|。','Wǒ bú tài máng. Wǒmen hěn xiǎng nǐ.','Chị không bận lắm. Mọi người đều rất nhớ em.'),
   ('王一飞','我|也|想|你们|。','Wǒ yě xiǎng nǐmen.','Em cũng nhớ mọi người.')]),
+ dict(id='4-1', l=4, n=1, title='一飞忙吗？', ctx='Lưu Minh và Vương Nhất Tuyết đang trò chuyện ở trong nhà.', lines=[
+  ('刘明','一飞|忙|吗|？','Yīfēi máng ma?','Nhất Phi có bận không?'),
+  ('王一雪','她|很|忙|。','Tā hěn máng.','Dì ấy rất bận.'),
+  ('刘明','她|有|多少|个|学生|？','Tā yǒu duōshao gè xuéshēng?','Dì ấy có bao nhiêu học sinh?'),
+  ('王一雪','她|有|二|十|个|学生|。','Tā yǒu èrshí gè xuéshēng.','Dì ấy có hai mươi học sinh.')]),
 ]
 
 # Examples for words that never appear as their own token in a dialogue (taken from other parts of the lesson).
 X = {
  '学生': dict(tk='我|是|学生|。'.split('|'), p='Wǒ shì xuéshēng.', v='Mình là học sinh.', ref='Bài 2 · Lớp học của Tiểu Ngữ'),
  '没事': dict(tk='没事|没事|！'.split('|'), p='Méishì méishì!', v='Không sao, không sao!', ref='Bài 2 · Tiểu Ngữ giúp sức'),
+ '零': dict(tk='二|百|零|八'.split('|'), p='èrbǎi líng bā', v='208: hai trăm lẻ tám', ref='Bài 4 · Lớp học của Tiểu Ngữ'),
+ '一': dict(tk='她|有|一|个|姐姐|。'.split('|'), p='Tā yǒu yí ge jiějie.', v='Cô ấy có một người chị gái.', ref='Bài 4 · Lớp học của Tiểu Ngữ'),
+ '三': dict(tk='三|十|三'.split('|'), p='sānshísān', v='33: ba mươi ba', ref='Bài 4 · Lớp học của Tiểu Ngữ'),
+ '四': dict(tk='四|十|四'.split('|'), p='sìshísì', v='44: bốn mươi bốn', ref='Bài 4 · Lớp học của Tiểu Ngữ'),
+ '五': dict(tk='五|十|五'.split('|'), p='wǔshíwǔ', v='55: năm mươi lăm', ref='Bài 4 · Lớp học của Tiểu Ngữ'),
+ '六': dict(tk='六|十|六'.split('|'), p='liùshíliù', v='66: sáu mươi sáu', ref='Bài 4 · Lớp học của Tiểu Ngữ'),
+ '七': dict(tk='七|十|七'.split('|'), p='qīshíqī', v='77: bảy mươi bảy', ref='Bài 4 · Lớp học của Tiểu Ngữ'),
+ '八': dict(tk='八|十|八'.split('|'), p='bāshíbā', v='88: tám mươi tám', ref='Bài 4 · Lớp học của Tiểu Ngữ'),
+ '九': dict(tk='九|百|九|十|九'.split('|'), p='jiǔbǎi jiǔshíjiǔ', v='999: chín trăm chín mươi chín', ref='Bài 4 · Lớp học của Tiểu Ngữ'),
+ '百': dict(tk='一|百|二|十|二'.split('|'), p='yìbǎi èrshí’èr', v='122: một trăm hai mươi hai', ref='Bài 4 · Lớp học của Tiểu Ngữ'),
+ '千': dict(tk='一|千|五|百|二|十|八'.split('|'), p='yìqiān wǔbǎi èrshíbā', v='1528: một nghìn năm trăm hai mươi tám', ref='Bài 4 · Lớp học của Tiểu Ngữ'),
+ '两': dict(tk='两|个|人'.split('|'), p='liǎng gè rén', v='hai người', ref='Bài 4 · Lớp học của Tiểu Ngữ'),
 }
 
 
@@ -131,6 +148,23 @@ M = {
  '不客气': '客 là người bước tới (夂) mở miệng (口) dưới mái nhà (宀): khách. 气 là làn hơi bốc lên. "Đừng làm khách" = không có gì, đừng khách sáo.',
  '同学': '同: cùng ở trong một khung (冂), chung một miệng (口), nghĩa là cùng. Cùng (同) học (学) = bạn học.',
  '再见': '再: thêm một nét ngang (一) nữa, nghĩa là "lại". 见: con mắt (目) đặt trên đôi chân (儿), đi để nhìn thấy. Lại gặp = tạm biệt.',
+ '有': 'Bàn tay (𠂇) cầm miếng thịt (月, vốn là 肉): trong tay có thịt là có. Phủ định của 有 là 没有, không dùng 不有.',
+ '多少': '多 là hai chữ 夕 (buổi tối) chồng lên nhau: nhiều. 少 là chữ 小 (nhỏ) thêm nét phẩy: ít. "Nhiều hay ít?" = bao nhiêu.',
+ '个': 'Một người (人) đứng thẳng (丨): đếm từng cái, từng người. 个 là lượng từ dùng được với nhiều danh từ nhất: 一个人, 两个学生.',
+ '零': 'Bộ mưa (⻗) ở trên: những hạt mưa lác đác rơi xuống, gần như không có gì, nên 零 là số không.',
+ '一': 'Một nét ngang là một. Đứng trước thanh 4 đọc yí (一个 yí ge), trước thanh 1, 2, 3 đọc yì.',
+ '二': 'Hai nét ngang là hai, nét dưới dài hơn. Đếm số và số thứ tự dùng 二, trước lượng từ dùng 两.',
+ '三': 'Ba nét ngang là ba, nét giữa ngắn nhất, nét dưới dài nhất.',
+ '四': 'Căn phòng (囗) có bốn bức tường, bên trong là hai chân bàn: bốn.',
+ '五': 'Hai nét ngang là trời và đất, ở giữa là nét đan chéo: năm hành (ngũ hành) giao nhau giữa trời đất.',
+ '六': 'Trông như một mái nhà có chóp (亠) và hai cột đỡ (八): số sáu.',
+ '七': 'Giống số 7 viết lộn ngược: một nét ngang và một nét cong móc.',
+ '八': 'Hai nét tách xa nhau như số 8 bị chia đôi, hoặc như cái bát úp.',
+ '九': 'Giống số 9 viết nghiêng: nét phẩy và nét ngang gập cong ra sau.',
+ '十': 'Dấu cộng (+): đủ mười là tròn một chục. 十 đứng sau số là hàng chục: 二十 = 20.',
+ '百': 'Một (一) trên chữ trắng (白): một trăm. Hán Việt Bách, như bách khoa, bách hóa.',
+ '千': 'Chữ 十 có thêm nét phẩy trên đầu: nghìn. Hán Việt Thiên, như thiên niên kỷ = nghìn năm.',
+ '两': 'Hai người (人人) đứng dưới một mái: hai. Dùng 两 trước lượng từ: 两个人, không nói 二个人.',
  '小语': '小: nét móc ở giữa, hai bên là hai hạt nhỏ: nhỏ. 语: lời nói (讠) của ta (吾): ngôn ngữ. "Ngôn ngữ nhỏ" là tên cô trợ giảng AI Tiểu Ngữ.',
  '王老师': 'Cách nhớ truyền thống: 王 có ba nét ngang là trời, người, đất, nối bằng một nét sổ, đó là vua. Họ Vương + 老师 = cô Vương.',
  '请问': '请: lời nói (讠) lịch sự để mời. 问: cái miệng (口) đứng trong cửa (门) để hỏi. Mời hỏi = xin hỏi.',
@@ -263,13 +297,32 @@ EXTRA = dict(
  ],
 )
 
-SPK = {'王一飞':'Wáng Yīfēi','小语':'Xiǎoyǔ','学生们':'xuéshēngmen','陈天中':'Chén Tiānzhōng','白家月':'Bái Jiāyuè','李文':'Lǐ Wén','安妮':'Ānnī','王一雪':'Wáng Yīxuě'}
+SPK = {'刘明':'Liú Míng','王一飞':'Wáng Yīfēi','小语':'Xiǎoyǔ','学生们':'xuéshēngmen','陈天中':'Chén Tiānzhōng','白家月':'Bái Jiāyuè','李文':'Lǐ Wén','安妮':'Ānnī','王一雪':'Wáng Yīxuě'}
 
 vocab = [dict(id=f'w{i+1}', l=a, h=b, p=c, t=d, m=e, hv=f, r=g, pn=h) for i,(a,b,c,d,e,f,g,h) in enumerate(V)]
 # Words added after the first release keep new ids (appended to V_ADDED) so saved
 # progress stays attached to the right word; the list is then ordered by lesson.
 V_ADDED = [
  (1,'小语','Xiǎoyǔ','','Tiểu Ngữ (tên trợ giảng AI trong bài)','Tiểu Ngữ','小 Tiểu; 讠 Ngôn',1),
+ # Bài 4 · Bài khóa 1
+ (4,'有','yǒu','đgt.','có','Hữu','𠂇 (bàn tay); 月 Nguyệt',0),
+ (4,'多少','duōshao','đt.','bao nhiêu','Đa thiểu','夕 Tịch; 小 Tiểu',0),
+ (4,'个','gè','lượng.','cái, con, người… (lượng từ dùng chung cho nhiều danh từ)','Cá','人 Nhân',0),
+ # Bài 4 · Lớp học của Tiểu Ngữ: cách đọc số
+ (4,'零','líng','số.','số 0','Linh','雨 Vũ',0),
+ (4,'一','yī','số.','một, số 1','Nhất','一 Nhất',0),
+ (4,'二','èr','số.','hai, số 2','Nhị','二 Nhị',0),
+ (4,'三','sān','số.','ba, số 3','Tam','一 Nhất',0),
+ (4,'四','sì','số.','bốn, số 4','Tứ','囗 Vi',0),
+ (4,'五','wǔ','số.','năm, số 5','Ngũ','二 Nhị',0),
+ (4,'六','liù','số.','sáu, số 6','Lục','八 Bát',0),
+ (4,'七','qī','số.','bảy, số 7','Thất','一 Nhất',0),
+ (4,'八','bā','số.','tám, số 8','Bát','八 Bát',0),
+ (4,'九','jiǔ','số.','chín, số 9','Cửu','乙 Ất',0),
+ (4,'十','shí','số.','mười, số 10','Thập','十 Thập',0),
+ (4,'百','bǎi','số.','trăm','Bách','白 Bạch',0),
+ (4,'千','qiān','số.','nghìn','Thiên','十 Thập',0),
+ (4,'两','liǎng','số.','hai (dùng trước lượng từ)','Lưỡng','一 Nhất',0),
 ]
 vocab += [dict(id=f'w{len(V)+i+1}', l=a, h=b, p=c, t=d, m=e, hv=f, r=g, pn=h) for i,(a,b,c,d,e,f,g,h) in enumerate(V_ADDED)]
 vocab.sort(key=lambda w: w['l'])
