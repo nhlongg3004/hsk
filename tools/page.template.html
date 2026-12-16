@@ -221,8 +221,13 @@ td.c{text-align:center}
 .hw .writer{margin-top:8px;padding:10px}
 .tip{min-width:220px;font-size:14px;line-height:1.5}
 .tip .hzc{font-family:var(--hz);color:var(--red)}
+.flt{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flt .seg{flex-wrap:wrap}
+.star{min-height:36px;padding:2px 10px;font-size:14px;border-radius:999px;margin-top:6px;white-space:nowrap}
+.star[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff}
+#vt tbody tr.fl td[data-c=h]::after{content:"★";font-size:16px;color:var(--gold);vertical-align:super;margin-left:4px;font-family:sans-serif}
 .cols{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--mute)}
-.cols label{display:flex;gap:6px;align-items:center;min-height:44px}
+.cols label{display:flex;gap:6px;align-items:center;min-height:44px;white-space:nowrap}.cols input{width:20px;height:20px;margin:0}
 table.no-ex [data-c=ex],table.no-hw [data-c=hw],table.no-tip [data-c=tip]{display:none}
 @media(min-width:601px){
 #vt,#vt tbody{display:block}#vt caption{display:block}#vt thead{display:none}
@@ -280,6 +285,15 @@ button.mini{min-height:32px;padding:0 6px;font-size:13px;border-radius:8px;verti
    <label><input type="checkbox" id="cTip" checked> Mẹo nhớ</label>
   </div>
  </div>
+ <div class="flt" id="fltBox">
+  <div class="seg" id="fltSeg" role="group" aria-label="Lọc từ">
+   <button data-f="" aria-pressed="true">Tất cả</button>
+   <button data-f="fl">★ Hay quên <span id="nFl">0</span></button>
+   <button data-f="wr">Hay trả lời sai <span id="nWr">0</span></button>
+  </div>
+  <span class="row" id="fltAct"></span>
+ </div>
+ <p class="muted" id="fltHint" style="margin:6px 0 12px">Bấm ☆ ở mỗi từ để đánh dấu những từ bạn hay quên, rồi chọn “★ Hay quên” để lọc ra và ôn riêng.</p>
  <div class="tbl">
   <table class="stack" id="vt">
    <caption>Tổng hợp từ vựng · 综合</caption>
@@ -555,7 +569,7 @@ function renderCard(){
   ${DATA.m&&DATA.m[w.h]?`<div class="full"><span>Mẹo nhớ</span><div class="tip">${esc(DATA.m[w.h])}</div></div>`:''}
   ${EX[w.id]?`<div class="full exc"><span>Ví dụ trong bài · ${esc(EX[w.id].ref)}</span><div class="zh">${EX[w.id].tk.map(x=>x===w.h?`<mark>${esc(x)}</mark>`:esc(x)).join('')} <button class="mini" data-x="sayex" aria-label="Nghe">🔊</button></div><div class="py">${esc(EX[w.id].p)}</div><div class="vi">${esc(EX[w.id].v)}</div></div>`:''}
  </div>
- <div class="row" style="justify-content:center;margin-top:12px"><button class="icon" data-x="say" aria-label="Nghe">🔊</button><button data-x="write">✎ Cách viết</button></div>
+ <div class="row" style="justify-content:center;margin-top:12px"><button class="icon" data-x="say" aria-label="Nghe">🔊</button><button data-x="write">✎ Cách viết</button><button data-x="flag" class="star" aria-pressed="${isF(w)}" style="margin-top:0;min-height:44px">${isF(w)?'★ Hay quên':'☆ Đánh dấu hay quên'}</button></div>
  <div class="writer hide" id="cw"></div>
  <div class="rate"><button class="r0" data-g="0">Quên<small>${nextLabel(w,0)}</small></button><button data-g="1">Hơi nhớ<small>${nextLabel(w,1)}</small></button><button class="r2" data-g="2">Nhớ rồi<small>${nextLabel(w,2)}</small></button></div>`
  :`<button class="primary" data-x="flip" style="margin-top:16px;width:100%">Lật thẻ</button>`}`;
@@ -569,6 +583,7 @@ $('#flash').addEventListener('click',e=>{
  else if(b.dataset.x==='sayex') say(EX[w.id].tk.join(''));
  else if(b.dataset.ts){const i=+b.dataset.ts.split('|')[1]; say(DATA.t[w.h][i][0]);}
  else if(b.dataset.x==='write') openWriter($('#cw'),w);
+ else if(b.dataset.x==='flag'){toggleF(w); b.setAttribute('aria-pressed',isF(w)); b.textContent=isF(w)?'★ Hay quên':'☆ Đánh dấu hay quên';}
  else if(b.dataset.x==='new'||b.dataset.x==='weak'){buildSession(b.dataset.x);renderCard()}
  else if(b.dataset.w){buildSession([V.find(x=>x.id===b.dataset.w)]);renderCard()}
  else if(b.dataset.g){
@@ -587,9 +602,9 @@ function pickWeighted(list,n){
  const out=[]; while(out.length<n&&items.length){let s=items.reduce((a,x)=>a+x.k,0),r=Math.random()*s,i=0; for(;i<items.length;i++){r-=items[i].k; if(r<=0) break} out.push(items.splice(Math.min(i,items.length-1),1)[0].w)}
  return out;
 }
-function startQuiz(n){
+function startQuiz(n,list){
  const all=pool(); if(all.length<4){toast('Chọn thêm bài để làm trắc nghiệm');return}
- const words=pickWeighted(all,Math.min(n,all.length));
+ let words; if(list&&list.length){ words=shuffle([...list]); if(words.length<6) words=[...words,...shuffle([...list])]; words=words.slice(0,n); } else words=pickWeighted(all,Math.min(n,all.length));
  const types=['h2m','m2h','h2p','hv2h','a2h'];
  Q={items:words.map((w,i)=>({w,t:types[(i+Math.floor(Math.random()*5))%5]})),i:0,ok:0,wrong:[],ans:null};
  renderQuiz();
@@ -747,13 +762,36 @@ function tHtml(w,small){const L=DATA.t&&DATA.t[w.h]; if(!L||!L.length) return ''
 function exHtml(w){const e=EX[w.id]; if(!e) return ''; const cv=$('#cover').value;
  const zh=e.tk.map(t=>t===w.h?(cv==='h'&&!reveal.has(w.id+'h')?'<mark>＿</mark>':`<mark>${esc(t)}</mark>`):esc(t)).join('');
  return `<div class="zh">${zh}</div>${cv==='p'&&!reveal.has(w.id+'p')?'':`<div class="py">${esc(e.p)}</div>`}${cv==='m'&&!reveal.has(w.id+'m')?'':`<div class="vi">${esc(e.v)}</div>`}<div class="ref">${esc(e.ref)} <button data-exs="${w.id}" aria-label="Nghe câu ví dụ">🔊</button></div>`}
+const isF=w=>!!(P.m.fl&&P.m.fl[w.id]);
+function toggleF(w){P.m.fl=P.m.fl||{}; if(P.m.fl[w.id]) delete P.m.fl[w.id]; else P.m.fl[w.id]=Date.now(); P.m.u=Date.now(); saveMeta(); toast(P.m.fl[w.id]?`Đã đánh dấu ${w.h} là hay quên`:`Đã bỏ đánh dấu ${w.h}`);}
+let tf=''; try{tf=localStorage.getItem(LS+'-tf')||''}catch(e){}
+const flList=()=>pool().filter(isF);
+const wrList=()=>pool().filter(w=>P.r[w.id]&&P.r[w.id].w>0).sort((a,b)=>weakScore(b)-weakScore(a));
+function renderFlt(){
+ $('#nFl').textContent=flList().length; $('#nWr').textContent=wrList().length;
+ $$('#fltSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===tf));
+ const L=tf==='fl'?flList():tf==='wr'?wrList():null;
+ $('#fltAct').innerHTML=L&&L.length?`<button class="primary" data-fa="card">Ôn ${L.length} từ này bằng thẻ</button><button data-fa="quiz">Trắc nghiệm</button>${tf==='fl'?'<button data-fa="clear">Bỏ hết đánh dấu</button>':''}`:'';
+ $('#fltHint').textContent=tf==='fl'&&!L.length?'Chưa có từ nào được đánh dấu. Chọn “Tất cả”, rồi bấm ☆ ở những từ bạn hay quên.':tf==='wr'&&!L.length?'Chưa có từ nào bạn trả lời sai. Làm thêm thẻ từ hoặc trắc nghiệm nhé.':tf==='wr'?'Các từ bạn từng chọn “Quên” hoặc trả lời sai, từ yếu nhất ở trên cùng.':tf==='fl'?'Các từ bạn đã đánh dấu hay quên. Bấm ★ để bỏ đánh dấu khi đã nhớ.':'Bấm ☆ ở mỗi từ để đánh dấu những từ bạn hay quên, rồi chọn “★ Hay quên” để lọc ra và ôn riêng.';
+}
+let lastCleared=null;
+$('#fltBox').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return;
+ if(b.dataset.f!==undefined){tf=b.dataset.f; try{localStorage.setItem(LS+'-tf',tf)}catch(e){} renderTable(); return}
+ const L=tf==='fl'?flList():wrList();
+ if(b.dataset.fa==='card'){buildSession(L); go('the-tu'); renderCard();}
+ else if(b.dataset.fa==='quiz'){Q=null; go('trac-nghiem'); startQuiz(Math.min(20,Math.max(L.length,4)),L);}
+ else if(b.dataset.fa==='clear'){lastCleared={...(P.m.fl||{})}; P.m.fl={}; P.m.u=Date.now(); saveMeta(); renderTable(); $('#fltAct').innerHTML='<button data-fa="undo">Hoàn tác</button>';}
+ else if(b.dataset.fa==='undo'&&lastCleared){P.m.fl=lastCleared; lastCleared=null; P.m.u=Date.now(); saveMeta(); renderTable();}
+});
 function renderTable(){
  const q=$('#search').value.trim().toLowerCase(), cv=$('#cover').value;
  const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').toLowerCase();
  const nq=norm(q);
- const rows=pool().filter(w=>!q||w.h.includes(q)||norm(w.p).includes(nq)||norm(w.hv).includes(nq)||norm(w.m).includes(nq));
+ const base=tf==='fl'?flList():tf==='wr'?wrList():pool();
+ renderFlt();
+ const rows=base.filter(w=>!q||w.h.includes(q)||norm(w.p).includes(nq)||norm(w.hv).includes(nq)||norm(w.m).includes(nq));
  const hide=(w,c,txt)=>cv===c&&!reveal.has(w.id+c)?`<span class="cover" data-rc="${w.id+c}">Chạm để xem</span>`:txt;
- $('#tbody').innerHTML=rows.length?rows.map((w,i)=>{const s=status(w);return `<tr>
+ $('#tbody').innerHTML=rows.length?rows.map((w,i)=>{const s=status(w);return `<tr class="${isF(w)?'fl':''}">
   <td data-c="no">${i+1}</td>
   <td class="h" data-c="h" data-say="${w.id}" style="color:${['var(--red)','light-dark(#2d5fa8,#8fb4ee)','light-dark(#9a6a00,#f2b54a)'][w.l-1]}">${hide(w,'h',esc(w.h))}</td>
   <td data-c="p">${hide(w,'p',esc(w.p))}</td>
@@ -763,7 +801,7 @@ function renderTable(){
   <td class="hw" data-c="hw">${hwHtml(w)}</td>
   <td class="tip" data-c="tip">${tipHtml(w)}</td>
   <td class="exc" data-c="ex">${exHtml(w)}</td>
-  <td class="c" data-c="st"><i class="dot${s?' s'+s:''}" title="${['Chưa học','Đang học','Đã thuộc'][s]}"></i> <span class="muted">B${w.l}</span></td></tr>`}).join(''):`<tr><td colspan="10" class="muted">Không tìm thấy từ nào.</td></tr>`;
+  <td class="c" data-c="st"><i class="dot${s?' s'+s:''}" title="${['Chưa học','Đang học','Đã thuộc'][s]}"></i> <span class="muted">B${w.l}</span><br><button class="star" data-fl="${w.id}" aria-pressed="${isF(w)}">${isF(w)?'★ Hay quên':'☆ Đánh dấu'}</button></td></tr>`}).join(''):`<tr><td colspan="10" class="muted">${tf&&!q?'Chưa có từ nào trong nhóm này.':'Không tìm thấy từ nào.'}</td></tr>`;
 }
 $('#search').addEventListener('input',renderTable);
 function applyCols(){const t=$('#vt'); t.classList.toggle('no-ex',!$('#cEx').checked); t.classList.toggle('no-hw',!$('#cHw').checked); t.classList.toggle('no-tip',!$('#cTip').checked); try{localStorage.setItem(LS+'-cols',JSON.stringify([$('#cEx').checked,$('#cHw').checked,$('#cTip').checked]))}catch(e){}}
@@ -771,7 +809,7 @@ try{const c=JSON.parse(localStorage.getItem(LS+'-cols')||'null'); if(c){$('#cEx'
 ['#cEx','#cHw','#cTip'].forEach(s=>$(s).addEventListener('change',applyCols)); applyCols();
 strokeP.then(()=>{if(curView==='tong-hop') renderTable()});
 $('#cover').addEventListener('change',()=>{reveal=new Set();renderTable()});
-$('#tbody').addEventListener('click',e=>{const ts=e.target.closest('[data-ts]'); if(ts){const [id,i]=ts.dataset.ts.split('|'); say(DATA.t[V.find(w=>w.id===id).h][+i][0]); return} const hb=e.target.closest('[data-hw]'); if(hb){const host=$('#tw-'+hb.dataset.hw); $$('#tbody .writer').forEach(x=>{if(x!==host){x.classList.add('hide');x.innerHTML=''}}); if(host.classList.contains('hide')) openWriter(host,V.find(w=>w.id===hb.dataset.hw)); else {host.classList.add('hide');host.innerHTML=''} return} const x=e.target.closest('[data-exs]'); if(x){say(EX[x.dataset.exs].tk.join(''));return} const c=e.target.closest('[data-rc]'); if(c){reveal.add(c.dataset.rc);renderTable();return} const h=e.target.closest('[data-say]'); if(h) say(V.find(w=>w.id===h.dataset.say).h);});
+$('#tbody').addEventListener('click',e=>{const fb=e.target.closest('[data-fl]'); if(fb){toggleF(V.find(w=>w.id===fb.dataset.fl)); renderTable(); return} const ts=e.target.closest('[data-ts]'); if(ts){const [id,i]=ts.dataset.ts.split('|'); say(DATA.t[V.find(w=>w.id===id).h][+i][0]); return} const hb=e.target.closest('[data-hw]'); if(hb){const host=$('#tw-'+hb.dataset.hw); $$('#tbody .writer').forEach(x=>{if(x!==host){x.classList.add('hide');x.innerHTML=''}}); if(host.classList.contains('hide')) openWriter(host,V.find(w=>w.id===hb.dataset.hw)); else {host.classList.add('hide');host.innerHTML=''} return} const x=e.target.closest('[data-exs]'); if(x){say(EX[x.dataset.exs].tk.join(''));return} const c=e.target.closest('[data-rc]'); if(c){reveal.add(c.dataset.rc);renderTable();return} const h=e.target.closest('[data-say]'); if(h) say(V.find(w=>w.id===h.dataset.say).h);});
 $('#copyT').addEventListener('click',()=>{
  const t=['No.\tHán tự\tPinyin\tBộ thủ\tHán Việt\tNghĩa\tVí dụ\tPinyin ví dụ\tDịch ví dụ\tMẹo nhớ\tBài',...pool().map((w,i)=>{const e=EX[w.id]||{tk:[],p:'',v:''};return [i+1,w.h,w.p,w.r,w.hv,w.m,e.tk.join(''),e.p,e.v,(DATA.m&&DATA.m[w.h])||'',w.l].join('\t')})].join('\n');
  try{navigator.clipboard.writeText(t).then(()=>toast('Đã sao chép, dán vào Excel hoặc Google Sheets'),()=>toast('Không sao chép được'))}catch(e){toast('Không sao chép được')}
