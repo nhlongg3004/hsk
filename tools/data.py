@@ -113,6 +113,18 @@ D = [
   ('王一雪','她|很|忙|。','Tā hěn máng.','Dì ấy rất bận.'),
   ('刘明','她|有|多少|个|学生|？','Tā yǒu duōshao gè xuéshēng?','Dì ấy có bao nhiêu học sinh?'),
   ('王一雪','她|有|二|十|个|学生|。','Tā yǒu èrshí gè xuéshēng.','Dì ấy có hai mươi học sinh.')]),
+ dict(id='4-2', l=4, n=2, title='我有两个哥哥', ctx='Vương Nhất Tuyết và Dương Đồng Lạc trò chuyện với nhau trong giờ nghỉ ở công ty.', lines=[
+  ('王一雪','我|有|两|个|哥哥|，|你|呢|？','Wǒ yǒu liǎng gè gēge, nǐ ne?','Chị có hai anh trai. Em thì sao?'),
+  ('杨同乐','我|没有|哥哥|。','Wǒ méiyǒu gēge.','Em không có anh trai.'),
+  ('王一雪','你|家|有|几|口|人|？','Nǐ jiā yǒu jǐ kǒu rén?','Nhà em có mấy người?'),
+  ('杨同乐','我|家|有|四|口|人|，|爸爸|、|妈妈|、|妹妹|和|我|。','Wǒ jiā yǒu sì kǒu rén, bàba, māma, mèimei hé wǒ.','Nhà em có bốn người: bố, mẹ, em gái và em.')]),
+ dict(id='4-3', l=4, n=3, title='这是您儿子吗？', ctx='Khi Vương Nhất Tuyết đang đi cùng con trai trên phố thì tình cờ gặp Dương Đồng Lạc.', lines=[
+  ('杨同乐','这|是|您|儿子|吗|？','Zhè shì nín érzi ma?','Đây là con trai chị phải không?'),
+  ('王一雪','是|的|。|我|有|两|个|孩子|，|一|个|儿子|，|一|个|女儿|。','Shì de. Wǒ yǒu liǎng gè háizi, yí gè érzi, yí gè nǚ’ér.','Đúng vậy. Chị có hai con, một con trai và một con gái.'),
+  ('杨同乐','您|儿子|几|岁|？','Nín érzi jǐ suì?','Con trai chị mấy tuổi rồi?'),
+  ('王一雪','他|今年|五|岁|。','Tā jīnnián wǔ suì.','Cháu năm nay năm tuổi.'),
+  ('杨同乐','您|女儿|多|大|？','Nín nǚ’ér duō dà?','Con gái chị bao nhiêu tuổi?'),
+  ('王一雪','她|今年|十|二|。','Tā jīnnián shí’èr.','Cháu năm nay mười hai tuổi.')]),
 ]
 
 # Examples for words that never appear as their own token in a dialogue (taken from other parts of the lesson).
@@ -167,6 +179,23 @@ M = {
  '千': 'Chữ 十 có thêm nét phẩy trên đầu: nghìn. Hán Việt Thiên, như thiên niên kỷ = nghìn năm.',
  '两': 'Hai người (人人) đứng dưới một mái: hai. Dùng 两 trước lượng từ: 两个人, không nói 二个人.',
  '孩子': '孩 = đứa trẻ (子) + 亥 (gợi âm hài). 子 cũng là con. Hai chữ đều có "con" (子) nên 孩子 là con cái, trẻ con. Chữ 子 ở đây đọc thanh nhẹ: háizi.',
+ '哥哥': 'Hai chữ 可 (có thể) chồng lên nhau: anh trai việc gì cũng "có thể" giúp em. Tên người thân hay lặp hai lần: 哥哥, 姐姐, 妹妹, 爸爸, 妈妈.',
+ '呢': 'Cái miệng (口) + 尼 (âm ní, như trong 安妮): mở miệng hỏi lại "còn bạn thì sao?". Cấu trúc A…，B呢？: 我是学生，你呢？',
+ '没有': '没 (không) + 有 (có) = không có. Phủ định của 有 luôn là 没有, không bao giờ nói 不有.',
+ '家': 'Mái nhà (宀) có con lợn (豕): nhà có gia súc là nhà ấm no. Đứng riêng là nhà, gia đình; ghép với 大 thành 大家 (mọi người).',
+ '几': 'Trông như cái bàn nhỏ hai chân. 几 hỏi số lượng ít (thường dưới 10) và phải có lượng từ theo sau: 几口人, 几个, 几岁.',
+ '口': 'Cái miệng: mỗi người trong nhà là một miệng ăn, nên đếm người trong gia đình dùng 口: 我家有四口人.',
+ '爸爸': 'Chữ 父 (cha) ở trên + 巴 gợi âm bā. Gặp bộ 父 là nghĩ đến bố.',
+ '妈妈': 'Bộ nữ (女) + con ngựa (马, âm mǎ): mẹ. Giống chữ 吗 (口 + 马), chỉ đổi bộ 口 thành 女.',
+ '妹妹': 'Bộ nữ (女) + 未 (chưa): cô gái chưa lớn, tức em gái. 姐姐 là chị, 妹妹 là em.',
+ '和': 'Cây lúa (禾) và cái miệng (口): có lúa ăn thì mọi người hòa thuận, cùng nhau. 和 nối hai danh từ: 爸爸和妈妈, không dùng để nối hai câu.',
+ '儿子': '儿 là đứa trẻ, 子 là con: con trai. Chữ 子 ở đây đọc thanh nhẹ: érzi.',
+ '女儿': 'Đứa trẻ (儿) là con gái (女): con gái. Ngược với 儿子 (con trai).',
+ '岁': 'Núi (山) ở trên, buổi tối (夕) ở dưới: qua bao nhiêu đêm, bao nhiêu núi là bấy nhiêu tuổi. Hán Việt Tuế, như "tuế nguyệt".',
+ '他': 'Người (亻) + 也: anh ấy. Đổi 亻 thành 女 là 她 (cô ấy), thành 宀 là 它 (nó). Cả ba đều đọc tā.',
+ '今年': '今 (bây giờ, như trong 今天) + 年 (năm) = năm nay. 今天 là hôm nay, 今年 là năm nay.',
+ '多': 'Hai buổi tối (夕) chồng lên nhau: nhiều. 多 + tính từ để hỏi mức độ: 多大 (bao nhiêu tuổi), 多少 (bao nhiêu).',
+ '大': 'Người dang rộng hai tay: lớn. Khi hỏi tuổi người trên 10 tuổi dùng 多大: 您女儿多大？',
  '小语': '小: nét móc ở giữa, hai bên là hai hạt nhỏ: nhỏ. 语: lời nói (讠) của ta (吾): ngôn ngữ. "Ngôn ngữ nhỏ" là tên cô trợ giảng AI Tiểu Ngữ.',
  '王老师': 'Cách nhớ truyền thống: 王 có ba nét ngang là trời, người, đất, nối bằng một nét sổ, đó là vua. Họ Vương + 老师 = cô Vương.',
  '请问': '请: lời nói (讠) lịch sự để mời. 问: cái miệng (口) đứng trong cửa (门) để hỏi. Mời hỏi = xin hỏi.',
@@ -299,7 +328,7 @@ EXTRA = dict(
  ],
 )
 
-SPK = {'刘明':'Liú Míng','王一飞':'Wáng Yīfēi','小语':'Xiǎoyǔ','学生们':'xuéshēngmen','陈天中':'Chén Tiānzhōng','白家月':'Bái Jiāyuè','李文':'Lǐ Wén','安妮':'Ānnī','王一雪':'Wáng Yīxuě'}
+SPK = {'刘明':'Liú Míng','杨同乐':'Yáng Tónglè','王一飞':'Wáng Yīfēi','小语':'Xiǎoyǔ','学生们':'xuéshēngmen','陈天中':'Chén Tiānzhōng','白家月':'Bái Jiāyuè','李文':'Lǐ Wén','安妮':'Ānnī','王一雪':'Wáng Yīxuě'}
 
 vocab = [dict(id=f'w{i+1}', l=a, h=b, p=c, t=d, m=e, hv=f, r=g, pn=h) for i,(a,b,c,d,e,f,g,h) in enumerate(V)]
 # Words added after the first release keep new ids (appended to V_ADDED) so saved
@@ -327,6 +356,25 @@ V_ADDED = [
  (4,'两','liǎng','số.','hai (dùng trước lượng từ)','Lưỡng','一 Nhất',0),
  # Bài 4 · Tựa bài (sách xếp vào từ mới của bài khóa 3)
  (4,'孩子','háizi','dt.','con, trẻ con, trẻ em','Hài tử','子 Tử',0),
+ # Bài 4 · Bài khóa 2
+ (4,'哥哥','gēge','dt.','anh trai','Ca ca','口 Khẩu',0),
+ (4,'呢','ne','trợ.','thì sao (dùng ở cuối câu hỏi)','Ni','口 Khẩu',0),
+ (4,'没有','méiyǒu','đgt.','không có','Một hữu','氵 Thủy; 月 Nguyệt',0),
+ (4,'家','jiā','dt.','gia đình, nhà','Gia','宀 Miên',0),
+ (4,'几','jǐ','đt.','mấy','Kỷ','几 Kỷ',0),
+ (4,'口','kǒu','lượng.','chỉ người trong gia đình','Khẩu','口 Khẩu',0),
+ (4,'爸爸','bàba','dt.','bố, ba','Ba ba','父 Phụ',0),
+ (4,'妈妈','māma','dt.','mẹ','Ma ma','女 Nữ',0),
+ (4,'妹妹','mèimei','dt.','em gái','Muội muội','女 Nữ',0),
+ (4,'和','hé','liên.','và','Hòa','禾 Hòa; 口 Khẩu',0),
+ # Bài 4 · Bài khóa 3
+ (4,'儿子','érzi','dt.','con trai','Nhi tử','儿 Nhi; 子 Tử',0),
+ (4,'女儿','nǚ’ér','dt.','con gái','Nữ nhi','女 Nữ; 儿 Nhi',0),
+ (4,'岁','suì','lượng.','tuổi','Tuế','山 Sơn; 夕 Tịch',0),
+ (4,'他','tā','đt.','anh ấy, cậu ấy, ông ấy…','Tha','亻 Nhân đứng',0),
+ (4,'今年','jīnnián','dt.','năm nay','Kim niên','人 Nhân; 丿 Phiệt',0),
+ (4,'多','duō','đt.','bao nhiêu (phó từ chỉ mức độ, như trong 多大)','Đa','夕 Tịch',0),
+ (4,'大','dà','tt.','lớn (chỉ tuổi tác)','Đại','大 Đại',0),
 ]
 vocab += [dict(id=f'w{len(V)+i+1}', l=a, h=b, p=c, t=d, m=e, hv=f, r=g, pn=h) for i,(a,b,c,d,e,f,g,h) in enumerate(V_ADDED)]
 vocab.sort(key=lambda w: w['l'])
